@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>☁️ Quiz Computação em Nuvem</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+    h1 { text-align: center; }
+    .quiz-container { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    .question { margin-bottom:25px; padding-bottom:15px; border-bottom:1px solid #ddd; }
+    .question h3 { margin-bottom:10px; }
+    .options label { display:block; background:#f1f1f1; margin:5px 0; padding:10px; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .options input { margin-right:10px; }
+    .options label:hover { background:#dfe6f1; }
+    button { display:block; margin:30px auto; padding:12px 20px; background:#007bff; color:white; border:none; border-radius:5px; font-size:16px; cursor:pointer; }
+    button:hover { background:#0056b3; }
+    .explanation { display:none; padding:10px; background:#eef; margin-top:10px; border-radius:5px; }
+    .show-exp { display:none; margin-top:10px; }
+    #result { text-align:center; font-size:20px; margin-top:20px; font-weight:bold; }
+  </style>
+</head>
+<body>
+
+<h1>☁️ Quiz Computação em Nuvem ☁️</h1>
+</div>
+<div class="quiz-container" id="quiz"></div>
+<button id="finishBtn">Finalizar Quiz</button>
+<div id="result"></div>
+
+<script>
+// Perguntas 1–100 com explicações
+const quizData = [
+  
+{
+"question":"1) Qual conceito se refere à capacidade de uma organização de alugar recursos computacionais de terceiros, pagando apenas pelo uso, sem a necessidade de grandes investimentos iniciais em infraestrutura?",
+"options":["Grid Computing", "On-premises", "Utility Computing", "Virtualização", "Conteinerização"],
+"answer":2,
+"explanation":"Explicação: Utility computing é um modelo classificado como computação sob demanda, onde o usuário contrata software, hardware e serviços conforme sua necessidade de utilização e em função de picos, quedas e período de uso, pagando apenas pelo que consome [1]."},
+
+{
+"question":"2) O que é um dos principais benefícios da computação em nuvem para empresas que precisam escalar seus serviços rapidamente, garantindo a continuidade do site mesmo em períodos de alto tráfego?",
+"options":["Aumento de custos iniciais com hardware.", "Necessidade de equipe de TI própria para manutenção de equipamentos.", "Escalabilidade e confiabilidade.", "Dependência exclusiva de uma única localização física.", "Redução da demanda por especialistas na área."],
+"answer":2,
+"explanation":"Explicação: A computação em nuvem é vital para empresas que precisam escalar seus serviços rapidamente, garantindo a continuidade do site mesmo em períodos de alto tráfego [2]. Ela permite aumentar o uso de recursos de forma simples e oferece serviços de backup de dados, recuperação de desastre e replicação de dados, garantindo que os dados estejam sempre disponíveis [3, 4]."},
+
+{
+"question":"3) Qual dos seguintes modelos de serviço de computação em nuvem oferece aos usuários a capacidade de implantar seus próprios aplicativos, mas sem a responsabilidade de gerenciar a infraestrutura subjacente, como servidores e sistemas operacionais?",
+"options":["IaaS (Infrastructure as a Service)", "SaaS (Software as a Service)", "CaaS (Communication as a Service)", "FaaS (Function as a Service)", "PaaS (Platform as a Service)"],
+"answer":4,
+"explanation":"Explicação: PaaS é um modelo de serviço que oferece uma plataforma de nuvem flexível e escalonável para desenvolver, implantar, executar e gerenciar aplicativos. Nesse cenário, o usuário tem as ferramentas para criar aplicativos, e as necessidades de software, hardware, rede e sistemas operacionais são atendidas pelo provedor [5]."},
+
+{
+"question":"4) De acordo com o NIST, qual característica essencial da computação em nuvem se refere à capacidade de ampliar e reduzir recursos automaticamente ou manualmente, sem a necessidade de prazos de entrega longos?",
+"options":["Autoatendimento sob demanda", "Amplo acesso à rede", "Agrupamento de recursos", "Elasticidade dinâmica", "Serviço mensurável"],
+"answer":3,
+"explanation":"Explicação: A elasticidade dinâmica (Rapid elasticity) é a capacidade de ampliar e reduzir conforme necessário, seja automática ou manualmente, sem a necessidade de lead times, proporcionando ao usuário a sensação de capacidade de armazenamento infinita [6, 7]."},
+
+{
+"question":"5) Qual é a camada mais baixa na arquitetura de computação em nuvem, onde os provedores disponibilizam serviços de armazenamento e rede, incluindo servidores e roteadores?",
+"options":["Camada de Aplicação", "Camada de Plataforma", "Camada de Infraestrutura", "Camada de Abstração", "Camada de Dados"],
+"answer":2,
+"explanation":"Explicação: A camada de infraestrutura é a camada mais baixa na computação em nuvem. Nessa camada, os provedores de infraestrutura disponibilizam os serviços de armazenamento e rede. Nela encontram-se os servidores, os sistemas de armazenamento e os roteadores [8]."},
+
+{
+"question":"6) Na analogia de uma festa de 15 anos, qual modelo de serviço de nuvem é comparável a contratar a casa de festa com todos os serviços inclusos (buffet, decoração, DJ, etc.), onde a única responsabilidade do cliente é pagar e comparecer?",
+"options":["IaaS", "PaaS", "DRaaS", "SaaS", "FaaS"],
+"answer":3,
+"explanation":"Explicação: Utilizar o SaaS é semelhante a fazer a comemoração de 15 anos na casa de festa com todos os serviços inclusos, onde a única coisa a fazer é pagar por todos os serviços e aparecer no dia da festa, pois a responsabilidade do usuário é mínima [9]."},
+
+{
+"question":"7) Qual o modelo de implantação de nuvem é construído exclusivamente para um único usuário ou uma única empresa, oferecendo controle total do ambiente, mas com um custo geralmente mais elevado?",
+"options":["Nuvem Pública", "Nuvem Híbrida", "Nuvem Comunitária", "Nuvem Distribuída", "Nuvem Privada"],
+"answer":4,
+"explanation":"Explicação: Nuvens privadas são ambientes de nuvem construídos exclusivamente para um único usuário ou uma única empresa, normalmente localizados por trás do firewall do usuário, e não são divididas com outras empresas [10]."},
+
+{
+"question":"8) Qual é uma das desvantagens da nuvem pública em termos de segurança, mesmo que não haja risco de invasão entre clientes do mesmo provedor?",
+"options":["Facilidade de contratação e configuração.", "Os dados estão sempre sob controle total do cliente.", "Performance inferior a ambientes on-premise.", "A má utilização da infraestrutura por outra empresa pode colocar a sua em risco.", "Requisitos legais globais são sempre atendidos."],
+"answer":3,
+"explanation":"Explicação: Entre as desvantagens da nuvem pública, a segurança é a mais impactante. Não existe o risco de invasão entre vizinhos em uma nuvem pública, mas a má utilização da infraestrutura contratada por outra empresa pode colocar a sua em risco, já que um ataque feito com êxito ao servidor principal abre uma brecha para o sistema de cada cliente [11]."},
+
+{
+"question":"9) Qual tecnologia é descrita como permitindo que diversas aplicações e sistemas operacionais sejam processados em uma mesma máquina física, simulando a estrutura de vários servidores físicos?",
+"options":["Conteinerização", "Computação sem servidor", "Grid Computing", "Virtualização", "Utility Computing"],
+"answer":3,
+"explanation":"Explicação: A virtualização é um conceito que descreve a utilização de mais de um sistema operacional em um único servidor, simulando a estrutura de vários servidores físicos [12, 13]."},
+
+{
+"question":"10) Qual termo se refere a um software que manipula o hardware, provendo ao servidor físico a capacidade de se dividir para hospedar múltiplos servidores virtuais?",
+"options":["Docker", "Kernel", "Middleware", "Hypervisor", "API"],
+"answer":3,
+"explanation":"Explicação: O hypervisor é um software com a funcionalidade de prover ao servidor físico a capacidade de se dividir [14]. Ele gerencia e aloca recursos de hardware de uma máquina virtual, sendo uma camada de software entre o hardware e o sistema operacional [15]."},
+
+{
+"question":"11) Qual tecnologia de virtualização é baseada no nível do sistema operacional, com vários sistemas isolados (contêineres) sendo executados em um único host de controle, acessando um único kernel?",
+"options":["Virtualização completa", "Paravirtualização", "Conteinerização", "Serverless computing", "Application Service Provider (ASP)"],
+"answer":2,
+"explanation":"Explicação: A conteinerização, também conhecida como virtualização baseada em contêineres, é um método utilizado na implantação e execução de aplicativos distribuídos sem a necessidade de uma VM completa para cada um deles. Vários sistemas isolados (contêineres) são executados em um único host de controle, acessando um único kernel [16]."},
+
+{
+"question":"12) Qual é uma das principais vantagens da computação sem servidor (serverless computing)?",
+"options":["Maior controle sobre a infraestrutura do servidor.", "Necessidade de gerenciar o sistema operacional subjacente.", "Cobrança baseada no tempo de execução do código, resultando em baixo custo.", "Exige um back-end de várias camadas.", "Requer configuração adicional para escalabilidade."],
+"answer":2,
+"explanation":"Explicação: Entre os diferenciais da computação sem servidor, podemos destacar o baixo custo, pois são cobradas por uso, o que significa que o cliente só paga pelo que realmente está utilizando [17]."},
+
+{
+"question":"13) Qual termo descreve um formato de terceirização que fornece software e aplicações por meio da internet para usuários finais, onde os clientes pagam um valor como uma assinatura, em vez de arcar com os custos de hardware e licenças?",
+"options":["Grid Computing", "Utility Computing", "Application Service Provider (ASP)", "Virtual Private Network (VPN)", "Function as a Service (FaaS)"],
+"answer":2,
+"explanation":"Explicação: Provedor de serviços de aplicação (Application Service Provider - ASP) é um formato de terceirização que fornece software e aplicações por meio da internet para usuários finais, onde os clientes alugam esses aplicativos de terceiros e pagam por eles como uma assinatura [18, 19]."},
+
+{
+"question":"14) Qual característica da grid computing permite que uma falha em uma parte do grid não interrompa a operação das demais partes, devido à distribuição de máquinas em diversos lugares?",
+"options":["Processamento paralelo", "Explorar recursos subutilizados", "Gerenciamento centralizado", "Confiabilidade", "Agregação de recursos"],
+"answer":3,
+"explanation":"Explicação: A confiabilidade é uma característica da abordagem baseada em máquinas espalhadas por diversos lugares diferentes; quando uma falha atinge uma parte do grid, as demais podem continuar sua operação normalmente [20]."},
+
+{
+"question":"15) Qual é um dos principais objetivos do modelo de utility computing, comparável a serviços como água e eletricidade?",
+"options":["Fornecer hardware e software fixos sem variação de custo.", "Exigir altos custos fixos por capacidade não utilizada.", "Fornecer componentes básicos de TI (armazenamento, processamento) sob demanda com pagamento baseado no uso.", "Eliminar completamente a necessidade de provedores especializados.", "Prevenir a depreciação de equipamentos adquiridos."],
+"answer":2,
+"explanation":"Explicação: Utility computing tem o objetivo de fornecer os componentes básicos como armazenamento, processamento e largura de banda de uma rede por meio de provedores especializados com baixo custo, sob demanda e com pagamento baseado no uso [1, 21]."},
+
+{
+"question":"16) Qual serviço de armazenamento em nuvem é ideal para dados não estruturados, como arquivos de texto, vídeos e imagens, e dá suporte à análise de Big Data?",
+"options":["Azure Files", "Azure Disks", "Filas do Azure", "Blobs do Azure", "Azure Queues"],
+"answer":3,
+"explanation":"Explicação: Blobs do Azure é um espaço de armazenamento para dados considerados não estruturados, como arquivos de texto, vídeos, imagens, documentos e dados binários, que crescem de forma escalável e dão suporte à análise de Big Data [22]."},
+
+{
+"question":"17) Qual tipo de conta de armazenamento do Azure é recomendado para a maioria dos cenários que usam armazenamento, incluindo blobs, compartilhamentos de arquivos, filas e tabelas, oferecendo opções de redundância como LRS, GRS e ZRS?",
+"options":["Blobs de blocos premium", "Compartilhamentos de arquivos premium", "Blobs de página premium", "Uso geral v2 standard", "Cold HDD"],
+"answer":3,
+"explanation":"Explicação: O tipo de conta de armazenamento Uso Geral v2 standard é o tipo de conta de armazenamento básico para blobs, compartilhamento de arquivos, filas e tabelas, e é recomendado para a maioria dos cenários que usam o armazenamento do Azure [23]."},
+
+{
+"question":"18) No Azure, qual tipo de redundância de armazenamento replica os dados três vezes no mesmo datacenter e na mesma região primária, fornecendo no mínimo 11 noves de durabilidade?",
+"options":["Armazenamento com redundância de zona (ZRS)", "Armazenamento com redundância geográfica (GRS)", "Armazenamento com redundância local (LRS)", "Armazenamento com redundância de zona geográfica (GZRS)", "Armazenamento multirregional"],
+"answer":2,
+"explanation":"Explicação: O Armazenamento com Redundância Local (LRS) replica os dados três vezes no mesmo datacenter e na mesma região primária, fornecendo no mínimo 11 noves de durabilidade [24]."},
+
+{
+"question":"19) Qual serviço do Azure permite que você crie e hospede aplicativos web, trabalhos em segundo plano, back-ends de dispositivos móveis e APIs RESTful, sem gerenciar a infraestrutura subjacente?",
+"options":["Azure Virtual Machines", "Azure Functions", "Azure Container Instances", "Azure App Service", "Azure Logic Apps"],
+"answer":3,
+"explanation":"Explicação: O Serviço de Aplicativo do Azure permite que você crie e hospede aplicativos web, trabalhos em segundo plano, back-ends de dispositivos móveis e APIs RESTful na linguagem de programação de sua escolha, sem gerenciar a infraestrutura [25]."},
+
+{
+"question":"20) Qual recurso do Azure permite criar e gerenciar um grupo de máquinas virtuais idênticas e com balanceamento de carga, automatizando a maior parte do trabalho de configuração e dimensionamento?",
+"options":["Azure Virtual Desktop", "Conjuntos de escala de máquinas virtuais", "Azure Functions", "Azure App Service Plan", "Azure Active Directory"],
+"answer":1,
+"explanation":"Explicação: Os conjuntos de dimensionamento de máquinas virtuais permitem criar e gerenciar um grupo de VMs idênticas e com balanceamento de carga, automatizando a maior parte desse trabalho [26, 27]."},
+
+{
+"question":"21) Qual é a principal diferença entre os pontos de extremidade públicos e privados em redes virtuais do Azure?",
+"options":["Pontos de extremidade públicos têm um IP privado e são acessíveis apenas internamente.", "Pontos de extremidade privados têm um IP público e são acessíveis de qualquer lugar do mundo.", "Pontos de extremidade públicos têm um IP público e são acessíveis de qualquer lugar do mundo, enquanto os privados têm um IP privado dentro de uma VNet.", "Pontos de extremidade públicos são usados apenas para serviços de armazenamento.", "Pontos de extremidade privados são usados apenas para serviços de banco de dados."],
+"answer":2,
+"explanation":"Explicação: Pontos de extremidade públicos têm um endereço IP público e podem ser acessados de qualquer lugar do mundo, enquanto pontos de extremidade privados existem em uma rede virtual e têm um endereço IP privado dentro do espaço de endereço dessa rede virtual [28]."},
+
+{
+"question":"22) Qual serviço do Azure permite estender redes locais para a nuvem da Microsoft em uma conexão privada, com a ajuda de um provedor de conectividade, oferecendo maior confiabilidade e roteamento dinâmico?",
+"options":["VPN Gateway", "Azure DNS", "Azure ExpressRoute", "Azure Load Balancer", "Azure Virtual Network"],
+"answer":2,
+"explanation":"Explicação: O Azure ExpressRoute permite que você estenda suas redes locais para a nuvem da Microsoft em uma conexão privada, com a ajuda de um provedor de conectividade, oferecendo conectividade global e roteamento dinâmico [29, 30]."},
+
+{
+"question":"23) Qual ferramenta de gerenciamento de custos do Azure é projetada para ajudar na estimativa de custos de recursos antes do provisionamento, permitindo salvar orçamentos e simular cenários?",
+"options":["Calculadora de TCO (Custo Total de Propriedade)", "Análise de Custo", "Azure Advisor", "Gerenciamento de Custos", "Calculadora de Preço do Azure"],
+"answer":4,
+"explanation":"Explicação: A Calculadora de Preço é uma ferramenta on-line que ajuda na estimativa de custos de recursos no Azure, permitindo encontrar cenários de exemplo, estimativas salvas e salvar orçamentos [31]."},
+
+{
+"question":"24) Qual ferramenta de governança do Azure permite criar e gerenciar regras que controlam ou auditam os recursos, garantindo que as configurações permaneçam em conformidade com os padrões corporativos?",
+"options":["Bloqueio de Recursos (Locks)", "Azure Active Directory (Azure AD)", "Azure Policy", "RBAC do Azure (Controle de Acesso Baseado em Função)", "Azure Monitor"],
+"answer":2,
+"explanation":"Explicação: O Azure Policy é um serviço do Azure que permite criar, atribuir e gerenciar políticas que controlam ou auditam os recursos, impondo regras diferentes sobre as configurações para que permaneçam em conformidade com os padrões corporativos [32]."},
+
+{
+"question":"25) No Azure, qual componente da integridade do serviço fornece uma visão personalizada dos recursos reais, oferecendo informações sobre a saúde de cada serviço individual em uso pelo cliente?",
+"options":["Status do Azure", "Integridade do Serviço", "Resource Health", "Azure Monitor", "Azure Advisor"],
+"answer":2,
+"explanation":"Explicação: O Resource Health gera uma visão personalizada dos recursos reais do Azure, oferecendo informações sobre a integridade de cada serviço disponível no momento [33]."},
+
+{
+"question":"26) Qual é a principal finalidade das Marcas (Tags) no Azure?",
+"options":["Definir regras de firewall para recursos.", "Controlar o acesso físico aos datacenters.", "Associar metadados a recursos ou grupos de recursos para organização e relatórios.", "Monitorar o desempenho das aplicações em tempo real.", "Realizar backups automáticos de dados."],
+"answer":2,
+"explanation":"Explicação: As marcas (tags) são metadados associados a recursos ou grupo de recursos. Por exemplo, você pode criar uma marca chamada setor com os valores RH e Almoxarifado para filtrar recursos e gerar relatórios financeiros por marca [34]."},
+
+{
+"question":"27) Qual serviço do Azure simplifica a migração, modernização e otimização de servidores, bancos de dados, aplicativos web e dados para o ambiente Azure, incluindo etapas de descoberta e avaliação?",
+"options":["Azure DevOps", "Azure Kubernetes Services (AKS)", "Azure App Service", "Migrações para o Azure", "Azure Data Box"],
+"answer":3,
+"explanation":"Explicação: As migrações para Azure fornecem um serviço simplificado de migração, modernização e otimização, incluindo todas as etapas de pré-migração como descoberta, avaliações e dimensionamento correto de recursos locais [35]."},
+
+{
+"question":"28) No contexto das aplicações web no Azure, o que representa um 'Plano de Serviço' (Service Plan)?",
+"options":["O tipo de sistema operacional utilizado pela aplicação.", "O poder computacional e os recursos de computação disponíveis para a aplicação.", "O tipo de banco de dados conectado à aplicação.", "O método de autenticação da aplicação.", "A linguagem de programação usada para desenvolver a aplicação."],
+"answer":1,
+"explanation":"Explicação: Os serviços de aplicativo são executados dentro de um plano de serviço, que é equivalente ao poder computacional disponível para o aplicativo, composto pelo poder computacional e pelos recursos de computação que serão disponibilizados [36, 37]."},
+
+{
+"question":"29) O que é uma vantagem de utilizar o Azure App Service para hospedar aplicações web?",
+"options":["Necessidade de gerenciar a infraestrutura e aplicar patches de segurança.", "Suporte exclusivo para um único tipo de linguagem de programação.", "Serviço totalmente gerenciado com manutenção de infraestrutura, aplicação de correções de segurança e dimensionamento internos.", "Não compatibilidade com integração contínua e entrega contínua (CI/CD).", "Requer o gerenciamento manual de máquinas virtuais."],
+"answer":2,
+"explanation":"Explicação: Uma das vantagens de utilizar aplicativos no Azure é que ele oferece um serviço gerenciado de ponta a ponta com manutenção de infraestrutura, aplicação de correções de segurança e dimensionamento internos [38]."},
+
+{
+"question":"30) Qual dos seguintes serviços de computação na AWS oferece o maior nível de abstração, onde o foco é apenas no código das suas aplicações, sem precisar gastar tempo mantendo e atualizando infraestrutura, servidores ou sistema operacional?",
+"options":["Amazon EC2 (Elastic Compute Cloud)", "Amazon ECS (Elastic Container Service)", "Amazon EKS (Elastic Kubernetes Service)", "AWS Lambda", "Amazon S3"],
+"answer":3,
+"explanation":"Explicação: Na computação sem servidor (serverless computing), a abstração sobe um nível onde não somente a camada física é abstraída, mas também a de sistema operacional e stack. Com isso, o foco passa a ser no código das suas aplicações, sem precisar gastar tempo mantendo e atualizando infraestrutura, servidores ou sistema operacional. Na AWS, o principal serviço de computação sem servidor é o AWS Lambda [39]."},
+
+{
+"question":"31) No Amazon EC2, qual o nome das imagens prontas fornecidas pela AWS que incluem o sistema operacional e, por vezes, plataformas e aplicativos pré-instalados, permitindo um rápido provisionamento de instâncias?",
+"options":["AMI (Amazon Machine Image)", "EBS Snapshot", "Instance Store", "Virtual Hard Disk (VHD)", "Amazon Machine Code (AMC)"],
+"answer":0,
+"explanation":"Explicação: No Amazon EC2, a AWS fornece imagens prontas, conhecidas como Amazon Machine Images (AMI), que contêm o sistema operacional e, em alguns casos, plataformas e aplicativos pré-instalados, eliminando a responsabilidade de instalação do SO para o usuário [40]."},
+
+{
+"question":"32) Qual tipo de instância EC2 é ideal para cargas de trabalho de uso intensivo de CPU, beneficiando-se de processadores de alta performance?",
+"options":["De uso geral", "Otimizado para memória", "Otimizado para computação", "Otimizado para armazenamento", "Otimizado para rede"],
+"answer":2,
+"explanation":"Explicação: A família de instâncias otimizadas para computação é ideal para workloads de uso intensivo de CPU, beneficiando-se de processadores de alta performance. Exemplos incluem c6g, c6i, c6a, c5, c5a, c4 [41]."},
+
+{
+"question":"33) No Amazon EC2, o que é um 'par de chaves' (key pair) e qual sua finalidade principal?",
+"options":["É um par de IPs públicos para alta disponibilidade da instância.", "É um conjunto de credenciais de login para o console AWS.", "É um par de chaves criptográficas (pública e privada) usado para acesso seguro à instância via SSH ou para descriptografar senhas de administrador.", "É um par de nomes de usuário e senhas para acessar o sistema operacional da instância.", "É um identificador único para cada instância EC2."],
+"answer":2,
+"explanation":"Explicação: O par de chaves consiste em uma chave pública e uma chave privada. O Amazon EC2 armazena a chave pública em sua instância, e você deve armazenar de forma segura a chave privada, pois ela é necessária para conectar remotamente usando SSH em instâncias Linux ou descriptografar a senha do administrador em instâncias Windows [42]."},
+
+{
+"question":"34) Qual recurso no Amazon EC2 atua como um firewall virtual para suas máquinas, controlando o tráfego de entrada e saída com base em regras especificadas?",
+"options":["VPC (Virtual Private Cloud)", "Internet Gateway", "NAT Gateway", "Security Group (SG)", "Route Table"],
+"answer":3,
+"explanation":"Explicação: O Security Group (SG) atua como um firewall virtual para suas máquinas EC2, controlando o tráfego de entrada e saída, permitindo especificar regras para o tráfego [43]."},
+
+{
+"question":"35) Qual é a principal característica do Amazon Elastic Block Store (Amazon EBS) em relação ao armazenamento de dados, especialmente se uma instância EC2 for desligada ou apagada?",
+"options":["Os dados no volume EBS são automaticamente apagados.", "Os dados permanecem disponíveis e podem ser reanexados a outra instância.", "É um serviço de armazenamento de objetos, não vinculado a instâncias.", "Os dados são armazenados temporariamente na memória RAM.", "Os dados são replicados globalmente para todas as regiões."],
+"answer":1,
+"explanation":"Explicação: Se você desligar ou apagar uma instância do Amazon EC2, todos os dados no volume do EBS anexo permanecerão disponíveis, permitindo reanexar a uma instância [44]."},
+
+{
+"question":"36) No Amazon S3, qual recurso permite manter múltiplas versões de um único objeto no mesmo bucket, preservando versões antigas e auxiliando na recuperação de exclusões acidentais ou substituições?",
+"options":["Bucket Policy", "Lifecycle Rules", "Versionamento", "Access Control List (ACL)", "Object Lock"],
+"answer":2,
+"explanation":"Explicação: O controle de versionamento do S3 mantém várias versões de um único objeto no mesmo bucket, preservando versões antigas e auxiliando na recuperação de arquivos de exclusões acidentais, substituições acidentais ou falhas de aplicativos [45]."},
+
+{
+"question":"37) Qual classe de armazenamento do Amazon S3 é a mais acessível e oferece suporte à retenção e preservação digital de longo prazo para dados que são acessados uma ou duas vezes por ano, com restauração em até 12 horas?",
+"options":["S3 Standard", "S3 Standard-IA", "Glacier Instant Retrieval", "Glacier Flexible Retrieval", "Glacier Deep Archive"],
+"answer":4,
+"explanation":"Explicação: O S3 Glacier Deep Archive é a classe de armazenamento mais acessível do Amazon S3 e oferece suporte à retenção e preservação digital de longo prazo para dados que podem ser acessados uma ou duas vezes por ano, com restauração em até 12 horas [46]."},
+
+{
+"question":"38) Qual serviço de armazenamento da AWS é um sistema de arquivos escalável, compatível com protocolos de compartilhamento de arquivos (NFS e SMB/CIFS), onde vários clientes podem acessar os mesmos dados em pastas de arquivos compartilhadas?",
+"options":["Amazon EBS", "Amazon S3", "Amazon EFS (Elastic File System)", "Amazon Glacier", "Amazon DynamoDB"],
+"answer":2,
+"explanation":"Explicação: O Amazon Elastic File System (Amazon EFS) é um sistema de arquivos escalável, usado com os serviços de nuvem AWS e recursos locais, onde vários clientes podem acessar dados armazenados em pastas de arquivos compartilhadas através de protocolos de compartilhamento [47]."},
+
+{
+"question":"39) No Amazon VPC, qual recurso permite que instâncias em uma sub-rede privada se conectem a serviços fora de sua VPC, mas evita que os serviços externos iniciem uma conexão com essas instâncias?",
+"options":["Internet Gateway", "Virtual Private Gateway", "NAT Gateway", "VPC Peering", "Route Table"],
+"answer":2,
+"explanation":"Explicação: Um gateway NAT é um serviço de Network Address Translation (NAT) que pode ser usado para que as instâncias em uma sub-rede privada possam se conectar a serviços fora de sua VPC, mas os serviços externos não podem iniciar uma conexão com essas instâncias [48]."},
+
+{
+"question":"40) Qual dos seguintes endereços IP é reservado pela AWS em cada sub-rede (ex: 10.0.0.0/24) para o roteador da VPC?",
+"options":["10.0.0.0", "10.0.0.1", "10.0.0.2", "10.0.0.3", "10.0.0.255"],
+"answer":1,
+"explanation":"Explicação: A AWS reserva o endereço IP 10.0.0.1 para o roteador da VPC em cada sub-rede [49]."},
+
+{
+"question":"41) Qual dos seguintes serviços da AWS pode atuar como serviço de hospedagem para sites estáticos (HTML, CSS, scripts do lado do cliente), sem custo de execução por hora?",
+"options":["Amazon EC2", "AWS Lambda", "Amazon S3", "Amazon RDS", "Amazon EFS"],
+"answer":2,
+"explanation":"Explicação: O Amazon S3 tem capacidade de atuar como serviço de hospedagem para sites estáticos (HTML, CSS e scripts do lado do cliente), sendo uma opção muito interessante por não possuir custo de execução por hora [50]."},
+
+{
+"question":"42) Qual é a principal vantagem de utilizar AMIs (Amazon Machine Images) de fornecedores verificados pela AWS?",
+"options":["Não possuem custo de utilização.", "Oferecem suporte gratuito e ilimitado.", "Possuem garantia de origem confiável e validação pela AWS.", "Estão sempre atualizadas com o sistema operacional mais recente.", "Indicam que foram criadas exclusivamente pela própria AWS."],
+"answer":2,
+"explanation":"Explicação: A verificação de fornecedores de AMIs é uma garantia que a AWS dá a parceiros que se qualificam, conferindo confiabilidade de origem, como no caso da AMI da Bitnami [51, 52]."},
+
+{
+"question":"43) Qual o principal benefício que o Google Cloud oferece em termos de conectividade global entre seus datacenters, em comparação com outros provedores de nuvem?",
+"options":["Utilização de redes públicas para todas as comunicações.", "Dependência de provedores de internet terceirizados para interligação.", "Possui rede própria de cabos submarinos interligando todas as regiões, agregando segurança e agilidade.", "Concentra todos os datacenters em uma única região para otimizar a comunicação.", "Não há comunicação direta entre datacenters, apenas entre usuários e a região mais próxima."],
+"answer":2,
+"explanation":"Explicação: Diferentemente de outros provedores de nuvem, o Google possui rede própria de cabos submarinos interligando todas as regiões, o que agrega muita segurança e agilidade na entrega de recursos [53]."},
+
+{
+"question":"44) Em uma arquitetura de nuvem, qual o nome do ambiente virtualizado em hardware físico, que possui CPU, memória, armazenamento e rede, e pode hospedar uma grande variedade de aplicações e sistemas operacionais?",
+"options":["Contêiner", "Função como Serviço (FaaS)", "Máquina Virtual (VM)", "Rede Virtual Privada (VPC)", "Plataforma como Serviço (PaaS)"],
+"answer":2,
+"explanation":"Explicação: Uma máquina virtual (VM) não é diferente de um computador ou laptop físico tradicional. Ela possui CPU, memória, armazenamento e rede, de maneira que é 'emulada', ou virtualizada, em um ambiente físico [54]."},
+
+{
+"question":"45) Qual dos seguintes é um exemplo de serviço PaaS (Plataforma como Serviço) oferecido pelo Google Cloud, que entrega uma infraestrutura sem servidor para aplicações e suporta as principais linguagens de programação?",
+"options":["Compute Engine", "Cloud SQL", "Cloud Run", "Pub/Sub", "Cloud Storage"],
+"answer":2,
+"explanation":"Explicação: O Google Cloud possui um PaaS que entrega uma infraestrutura sem servidor para as aplicações, e essa solução se chama Cloud Run, suportando as principais linguagens de programação [55]."},
+
+{
+"question":"46) Em qual cenário a estratégia de 'comunicação assíncrona' (ou mensageria assíncrona), como o Pub/Sub do Google Cloud, é mais vantajosa para um e-commerce?",
+"options":["Para garantir que todos os sistemas dependentes respondam instantaneamente antes da finalização da compra.", "Para tornar o processo de checkout dependente da sincronização total entre todos os sistemas.", "Para mitigar problemas de indisponibilidade de sistemas dependentes, armazenando mensagens e transmitindo-as quando os sistemas estiverem disponíveis.", "Para eliminar a necessidade de qualquer ferramenta intermediária de comunicação.", "Para forçar a comunicação síncrona, garantindo a ordem estrita das operações."],
+"answer":2,
+"explanation":"Explicação: A comunicação assíncrona utiliza uma tecnologia intermediando as comunicações, que fica responsável por notificar cada sistema dependente das informações. Caso algum deles esteja indisponível, a ferramenta armazena a mensagem e transmite quando o sistema voltar a ficar disponível, mitigando problemas de frustração do cliente em caso de sistemas síncronos [56, 57]."},
+
+{
+"question":"47) Qual o nome e a sigla do processo do Google Cloud que visa controlar o acesso a informações, recursos e ações no ambiente, permitindo gerenciar usuários e seus níveis de acesso?",
+"options":["GCP (Google Cloud Platform)", "API (Application Programming Interface)", "IAM (Identity and Access Management)", "VPC (Virtual Private Cloud)", "SQL (Structured Query Language)"],
+"answer":2,
+"explanation":"Explicação: IAM (Identity and Access Management) é um processo que visa controlar o acesso às informações, recursos e ações do ambiente. O Google Cloud oferece sua solução de IAM integrada à plataforma [58]."},
+
+{
+"question":"48) Qual solução do Google Cloud utiliza inteligência artificial e aprendizado de máquinas para mitigar ataques cibernéticos contra aplicações e servidores dos clientes, como ataques DDoS?",
+"options":["Cloud Build", "Cloud Monitoring", "Cloud Storage", "Cloud Armor", "Cloud SQL"],
+"answer":3,
+"explanation":"Explicação: O Google Cloud possui uma oferta chamada de Cloud Armor, que consiste em uma tecnologia que utiliza inteligência artificial e aprendizado de máquinas para mitigar ataques contra aplicações e servidores dos clientes, como ataques de negação de serviço distribuída (DDoS) [59, 60]."},
+
+{
+"question":"49) Qual é a principal recomendação para garantir a segurança de aplicações desenvolvidas em nuvem, especialmente em relação a linguagens de programação e frameworks open source?",
+"options":["Sempre utilizar a última versão disponível, independentemente da estabilidade.", "Manter as versões atualizadas para a versão estável, mesmo que não seja a última.", "Evitar o uso de open source devido a brechas de segurança.", "Delegar toda a responsabilidade de segurança ao provedor de nuvem.", "Desativar o monitoramento para reduzir custos."],
+"answer":1,
+"explanation":"Explicação: Um consenso básico de segurança das aplicações é sempre manter as versões de linguagens de programações e frameworks de código livre (open source) atualizados para a versão estável, pois a última versão normalmente não é estável e pode possuir brechas de segurança [61]."},
+
+{
+"question":"50) Qual é o processo que envolve o desenvolvimento e as operações em conjunto, buscando compartilhar responsabilidades e utilizar tecnologia para um desenvolvimento em ciclos, a fim de tornar a entrega de softwares mais segura e documentada?",
+"options":["Agile", "Scrum", "Waterfall", "DevOps", "Kanban"],
+"answer":3,
+"explanation":"Explicação: DevOps é um processo de entrega de software que envolve desenvolvimento e operações juntos, buscando compartilhar a responsabilidade utilizando tecnologia para um desenvolvimento em ciclos, tornando a entrega de softwares mais segura e documentada [62]."},
+
+{
+"question":"51) Qual é a principal característica da 'Arquitetura de Defesa em Profundidade' no contexto da segurança do Azure?",
+"options":["Uma única camada de segurança centralizada para proteger os dados.", "Um conjunto de camadas de segurança operando para proteger os dados no centro, envolvendo desde a segurança física até o aplicativo.", "A responsabilidade exclusiva do provedor de nuvem pela segurança.", "Foco apenas na segurança lógica dos dados, ignorando o acesso físico.", "Utilização de uma única ferramenta de segurança para todo o ambiente."],
+"answer":1,
+"explanation":"Explicação: Defesa em profundidade é um conjunto de camadas, com os dados a serem protegidos no centro e as demais camadas operando para proteger a camada central. Envolvem todo o processo de acesso do datacenter, passando pela segurança física, identidade, perímetro, rede, computação, aplicativo e até chegar ao dado propriamente dito [63]."},
+
+{
+"question":"52) Na AWS, qual tipo de instância EC2 é de uso geral, provendo um equilíbrio entre memória, processamento e rede, sendo adequado para uma ampla gama de workloads?",
+"options":["c6g", "r6a", "t4g", "m5a", "io1"],
+"answer":2,
+"explanation":"Explicação: Máquinas do tipo 't' e 'm' (como t4g, m6i, m4) são de uso geral, pois são instâncias ideais para a maioria dos aplicativos que não exigem recursos especiais de hardware e possuem um bom equilíbrio de quantidade de CPU e memória [64, 65]."},
+
+{
+"question":"53) Qual dos seguintes serviços de armazenamento da AWS é um serviço de armazenamento independente, não vinculado à computação, que permite armazenar objetos em contêineres chamados 'buckets' e recuperar dados de qualquer lugar na web?",
+"options":["Amazon EBS", "Amazon EFS", "Amazon S3", "Amazon Glacier", "Amazon RDS"],
+"answer":2,
+"explanation":"Explicação: O Amazon Simple Storage Service (Amazon S3) é uma solução de armazenamento independente, que não está vinculada à computação e permite que você recupere seus dados de qualquer lugar na web, armazenando objetos em contêineres chamados de buckets [66, 67]."},
+
+{
+"question":"54) No Google Cloud Platform, o que são as 'zonas' dentro de uma região e qual sua finalidade principal?",
+"options":["Locais onde os datacenters do Google não estão presentes.", "Divisões de servidores (ex: 'a', 'b', 'c') que visam garantir a disponibilidade da aplicação dentro de um único servidor, oferecendo redundância em caso de falhas.", "Áreas geográficas que contêm todos os datacenters de uma região.", "Ferramentas para gerenciar redes privadas virtuais.", "Caminhos para a comunicação entre diferentes regiões."],
+"answer":1,
+"explanation":"Explicação: Dentro de cada região, existe uma divisão chamada de 'zonas', o que representa uma divisão de servidores, denominados 'a', 'b' e 'c', e isso visa garantir a disponibilidade da sua aplicação dentro de um único servidor, assim podemos ter redundância do nosso software [68]."},
+
+{
+"question":"55) Qual é uma das desvantagens do modelo de nuvem privada?",
+"options":["Menos controle sobre o ambiente.", "Maior custo inicial e necessidade de equipe de TI própria.", "Menor foco na segurança de dados sensíveis.", "Não oferece flexibilidade e escalabilidade.", "Necessidade de lidar com grande quantidade de clientes simultâneos."],
+"answer":1,
+"explanation":"Explicação: As desvantagens da nuvem privada incluem o custo inicial elevado, pois será necessário a compra do hardware, instalação e configuração, e a contratação de profissionais de TI com habilidades específicas [69]."},
+
+{
+"question":"56) Qual é a principal diferença entre CapEx (despesas de capital) e OpEx (despesas operacionais) no contexto da computação em nuvem?",
+"options":["CapEx é um gasto recorrente, enquanto OpEx é uma despesa inicial única.", "CapEx é focado em bens intangíveis, OpEx em bens físicos.", "CapEx é uma despesa inicial para adquirir recursos físicos, enquanto OpEx é o gasto em serviços usados ao longo do tempo.", "A computação em nuvem é considerada CapEx.", "Ambos têm o mesmo objetivo de maximizar o lucro imediato."],
+"answer":2,
+"explanation":"Explicação: CapEx (despesas de capital) é uma despesa inicial única para comprar ou proteger recursos físicos (ex: edifício, datacenter), enquanto OpEx (despesas operacionais) é o gasto de capital em serviços ou produtos usados ao longo do tempo (ex: aluguel, assinatura de serviços de nuvem) [70, 71]."},
+
+{
+"question":"57) No modelo de responsabilidade compartilhada, qual dos seguintes itens é **sempre** de responsabilidade do provedor de nuvem?",
+"options":["Aplicativos", "Dados inseridos", "Sistema operacional", "Datacenter físico", "Configurações de rede"],
+"answer":3,
+"explanation":"Explicação: O provedor de nuvem é **sempre** responsável pelo datacenter físico, rede física e lógica, e pelos servidores (hosts físicos) [72, 73]."},
+
+{
+"question":"58) Qual a sigla para o serviço de diretório do Azure que permite o gerenciamento de identidade e acesso baseado em nuvem, auxiliando na proteção contra tentativas de conexão suspeitas?",
+"options":["RBAC", "MFA", "AD (Active Directory)", "SIEM", "IAM"],
+"answer":2,
+"explanation":"Explicação: O Azure AD (Azure Active Directory) é um serviço de diretório que permite que você entre e acesse aplicativos de nuvem da Microsoft e aplicativos de nuvem que você desenvolve. Com o Azure AD, você controla as contas de identidade, mas a Microsoft garante que o serviço esteja disponível globalmente e pode ajudar a proteger detectando tentativas de conexão suspeitas [73, 74]."},
+
+{
+"question":"59) Qual é o serviço de armazenamento do Azure que se destina a armazenar mensagens para um sistema de comunicação entre componentes de aplicativos, sendo também usado para logs e podendo armazenar milhões de mensagens?",
+"options":["Azure Blobs", "Azure Files", "Azure Disks", "Azure Queues", "Azure Tables"],
+"answer":3,
+"explanation":"Explicação: Filas do Azure é um tipo de armazenamento de mensagens para um sistema de mensagens entre componentes do aplicativo, também usado para logs, e em uma fila é possível armazenar mensagens em uma quantidade muito grande [75, 76]."},
+
+{
+"question":"60) Qual modelo de implantação de nuvem é uma combinação de infraestrutura local (servidores físicos) e serviços de nuvem, aproveitando os benefícios da nuvem pública e privada em um único ambiente?",
+"options":["Nuvem Pública", "Nuvem Privada", "Nuvem Híbrida", "Nuvem Comunitária", "Nuvem Distribuída"],
+"answer":2,
+"explanation":"Explicação: Nuvens híbridas são aquelas constituídas pelos serviços da nuvem pública e privada. Alguns serviços são hospedados na nuvem privada, enquanto outros na nuvem pública, aproveitando o melhor dos dois mundos [77]."},
+
+{
+"question":"61) Qual das seguintes características é uma desvantagem da computação em nuvem?",
+"options":["Economia de custos iniciais.", "Escalabilidade.", "Elasticidade.", "Perda de controle sobre os dados e aplicativos.", "Implantação rápida."],
+"answer":3,
+"explanation":"Explicação: Uma das desvantagens da computação em nuvem é a perda de controle, pois, ao optar por serviços em nuvem, você entrega seus dados e aplicativos ao provedor, dependendo dele caso ocorram problemas [78]."},
+
+{
+"question":"62) No contexto da evolução da computação até a nuvem, qual tecnologia surgiu após os PCs e as redes de computadores, permitindo o uso de mais de um sistema operacional em um único servidor físico?",
+"options":["Mainframes", "Modelo Cliente-Servidor", "Virtualização de servidores", "Computação de utilidade pública", "Cloud Computing"],
+"answer":2,
+"explanation":"Explicação: No cenário de infraestrutura com vários servidores para serviços específicos, surgiu um novo conceito, a virtualização de servidores, que descreve a utilização de mais de um sistema operacional em um único servidor, simulando a estrutura de vários servidores físicos [12, 79]."},
+
+{
+"question":"63) Qual das tecnologias habilitadoras da computação em nuvem é definida como agrupando servidores para trabalhar em conjunto, dividindo e distribuindo partes de um programa para milhares de computadores?",
+"options":["Utility computing", "Application Service Provider (ASP)", "Computação sem servidor (Serverless computing)", "Grid computing", "Conteinerização"],
+"answer":3,
+"explanation":"Explicação: Grid computing ou computação em grade é a tecnologia que agrupa servidores com o objetivo de trabalhar em conjunto formando uma grande infraestrutura, dividindo e distribuindo partes de um programa [80]."},
+
+{
+"question":"64) No modelo de responsabilidade compartilhada da segurança em nuvem, qual modelo de serviço (IaaS, PaaS, SaaS) geralmente atribui a **menor** responsabilidade de segurança ao cliente e a **maior** ao provedor?",
+"options":["IaaS", "PaaS", "SaaS", "DRaaS", "FaaS"],
+"answer":2,
+"explanation":"Explicação: No modelo SaaS, o provedor é responsável por quase todos os aspectos da segurança, desde a infraestrutura subjacente até os dados que o aplicativo produz. Ficam delegadas ao cliente apenas algumas responsabilidades mínimas, como proteger as credenciais de login [81]. A responsabilidade do cliente aumenta de SaaS para PaaS e IaaS [82, 83]."},
+
+{
+"question":"65) Qual dos três princípios fundamentais da segurança da informação garante que as informações serão acessadas apenas por quem detém o direito para tal?",
+"options":["Integridade", "Disponibilidade", "Confidencialidade", "Retratabilidade", "Transparência"],
+"answer":2,
+"explanation":"Explicação: A confidencialidade garante que as informações serão acessadas apenas por quem detém direito para tal, sendo um dos três princípios fundamentais da segurança da informação [84]."},
+
+{
+"question":"66) No contexto dos serviços de rede em nuvem, o que é um Content Delivery Network (CDN) e qual sua função principal?",
+"options":["Um serviço que traduz nomes de host para endereços IP.", "Um firewall de camada de aplicação que mitiga ataques HTTP/HTTPS.", "Um serviço que armazena conteúdo em cache em vários locais ao redor do mundo para entrega rápida e proteção contra ataques DDoS.", "Uma rede virtual privada que oferece acesso seguro a recursos.", "Um sistema de monitoramento de logs de rede."],
+"answer":2,
+"explanation":"Explicação: Um serviço CDN (Content Delivery Network) armazena conteúdo em cache (como imagens, vídeos ou páginas da web estáticas) em vários locais ao redor do mundo, permitindo que os clientes recebam o conteúdo rapidamente. CDNs também servem como um mecanismo extra de defesa contra ataques DDoS [85, 86]."},
+
+{
+"question":"67) Qual ferramenta de monitoramento e auditoria em nuvem é responsável por alertar condições associadas de logs em mais de um serviço conjuntamente, correlacionando eventos para identificar riscos?",
+"options":["Azure Monitor", "AWS CloudWatch", "Google Cloud Monitoring", "Security Information and Event Management (SIEM)", "Network Attached Storage (NAS)"],
+"answer":3,
+"explanation":"Explicação: SIEM é uma classe de produto que se responsabiliza por alertar condições associadas de logs em mais de um serviço conjuntamente, correlacionando eventos para identificar riscos e economizar recursos na análise de problemas [87]."},
+
+{
+"question":"68) Qual dos seguintes é um exemplo de serviço PaaS (Platform as a Service) mencionado como um tipo de serviço de base de dados gerenciada?",
+"options":["Amazon EC2", "Google App Engine", "Dropbox", "Microsoft 365", "Shopify"],
+"answer":1,
+"explanation":"Explicação: O Google App Engine é mencionado como um exemplo prático de PaaS, onde o cliente pode importar um código e rodá-lo dentro de um ambiente gerenciado [88]."},
+
+{
+"question":"69) No Amazon S3, qual recurso é um sistema de backup incremental, onde apenas os blocos de dados alterados desde o último backup são salvos, e que é armazenado de forma redundante no Amazon S3?",
+"options":["EBS Volume", "EFS File System", "S3 Bucket", "EBS Snapshot", "S3 Object"],
+"answer":3,
+"explanation":"Explicação: Um snapshot do EBS é um backup incremental, onde o primeiro backup de um volume copia todos os dados, e nos backups subsequentes, somente os blocos de dados que foram alterados são salvos. Esses backups são armazenados de forma redundante no Amazon S3 [89, 90]."},
+
+{
+"question":"70) No Amazon VPC, qual recurso é um endereço IPv4 público e estático que pode ser associado a qualquer instância ou interface de rede, permitindo mascarar a falha de uma instância remapeando rapidamente o endereço para outra?",
+"options":["Private IP", "Public IP", "Elastic IP", "CIDR Block", "Default Gateway"],
+"answer":2,
+"explanation":"Explicação: Um endereço IP elástico (Elastic IP) é um endereço IPv4 público e estático projetado para computação em nuvem dinâmica. Você pode associá-lo a qualquer instância ou interface de rede e remapeá-lo rapidamente para outra instância para mascarar falhas [91]."},
+
+{
+"question":"71) Em Google Cloud, qual o nome dado ao serviço de IaaS (Infraestrutura como Serviço) que oferece máquinas virtuais com diferentes programações de CPU e memória?",
+"options":["App Engine", "Cloud Run", "Compute Engine", "Kubernetes Engine", "Cloud Functions"],
+"answer":2,
+"explanation":"Explicação: O Google Cloud oferece máquinas virtuais como IaaS, e essa oferta é chamada de Compute Engine, permitindo selecionar a máquina que mais se encaixa com os requisitos de recursos [92]."},
+
+{
+"question":"72) Qual das estratégias de migração para nuvem (os 'Rs') consiste em desenvolver os sistemas do zero para torná-los nativos da nuvem, aproveitando todo o potencial de arquiteturas modernas como microsserviços e serverless?",
+"options":["Rehost (Re-hospedar)", "Replatform (Replataforma)", "Repurchase (Recompra)", "Refactoring/Re-architecting (Refatorar/Rearquitetar)", "Retire (Aposentar)"],
+"answer":3,
+"explanation":"Explicação: Essa estratégia consiste em desenvolver os sistemas do zero para torná-los nativos da nuvem, aproveitando todo o potencial das tecnologias, como arquitetura de microsserviços, sem servidor, contêineres e balanceadores de carga [93]."},
+
+{
+"question":"73) Qual é uma das cinco características essenciais da computação em nuvem, segundo o NIST, que se refere à capacidade da infraestrutura de rede de se conectar a uma ampla variedade de dispositivos para acesso contínuo aos recursos?",
+"options":["Autoatendimento sob demanda", "Amplo acesso à rede", "Agrupamento de recursos", "Elasticidade dinâmica", "Serviço mensurável"],
+"answer":1,
+"explanation":"Explicação: Amplo acesso à rede (Broad network access) é a capacidade da infraestrutura de rede de se conectar a uma ampla variedade de dispositivos, como telefones celulares, laptops, estações de trabalho e tablets, para permitir acesso contínuo aos recursos de computação [94]."},
+
+{
+"question":"74) Qual é o papel principal do 'back end' na arquitetura de computação em nuvem?",
+"options":["Interface que o usuário utiliza para acessar a nuvem.", "Elemento mediador que permite a comunicação entre o front end e o back end.", "A própria nuvem, constituída de diversos componentes (hardware, software, gestão) responsáveis pelo fornecimento dos serviços aos usuários.", "Os dispositivos locais do usuário, como smartphones e tablets.", "A camada de aplicação que fornece o maior nível de abstração."],
+"answer":2,
+"explanation":"Explicação: O back end pode ser, genericamente, entendido como sendo a própria nuvem e é constituído de diversos componentes – tanto de hardware e software quanto de gestão – responsáveis, em conjunto, pelo fornecimento dos serviços aos diversos usuários (clientes) [95]."},
+
+{
+"question":"75) Qual é a tecnologia que permite o processamento de dados localmente, nos extremos de uma rede (próximo à fonte de coleta), diminuindo o tempo de latência e o tráfego de dados para a nuvem?",
+"options":["Cloud Computing", "Grid Computing", "Edge Computing", "Serverless Computing", "Utility Computing"],
+"answer":2,
+"explanation":"Explicação: Edge computing é uma abordagem de computação de borda que permite que os dados sejam processados e armazenados localmente, em vez de forma remota. Isso diminui o tempo de latência e aumenta a confiabilidade da conexão [96]."},
+
+{
+"question":"76) Em um ambiente de nuvem, o que o conceito de 'multilocação' (multitenancy) representa?",
+"options":["A capacidade de um único usuário ter múltiplas contas de provedores de nuvem.", "A segregação e isolamento de recursos computacionais entre diversos usuários ou unidades de negócio em um modelo compartilhado.", "A orquestração de recursos em diferentes regiões geográficas.", "O uso exclusivo de uma nuvem privada por uma única organização.", "A interconexão entre nuvens públicas e privadas."],
+"answer":1,
+"explanation":"Explicação: A junção da segregação com o isolamento é conhecida como multilocação e não se aplica apenas a diferentes organizações, podendo também ser usada para dividir recursos entre diferentes unidades em uma única empresa ou organização [97]."},
+
+{
+"question":"77) De acordo com as orientações do Cloud Security Alliance (CSA), qual domínio se preocupa com a capacidade de uma organização governar e gerir o risco corporativo introduzido a partir da adoção da computação em nuvem?",
+"options":["Conceitos e arquiteturas de computação em nuvem.", "Governança e gestão de risco corporativo.", "Questões legais, contratos e descoberta eletrônica.", "Gestão de conformidade e auditoria.", "Governança da informação."],
+"answer":1,
+"explanation":"Explicação: O domínio de Governança e gestão de risco corporativo é a capacidade de uma organização governar e gerir o risco corporativo introduzido a partir da adoção da computação em nuvem [98]."},
+
+{
+"question":"78) Qual é a principal característica que diferencia uma nuvem híbrida de uma nuvem pública ou privada?",
+"options":["É completamente gerenciada por terceiros.", "Oferece controle total do ambiente ao cliente.", "Integra duas ou mais infraestruturas de nuvem de modelos distintos, como pública e privada.", "É provisionada para uso exclusivo por uma única organização.", "É utilizada por uma comunidade específica de clientes com interesses comuns."],
+"answer":2,
+"explanation":"Explicação: Um modelo de computação em nuvem híbrida é aquele que integra duas infraestruturas de cloud computing. Assim, é possível aproveitar as funcionalidades de ambos os modelos [99]."},
+
+{
+"question":"79) Qual dos provedores de nuvem listados foi o pioneiro em computação em nuvem, lançando seus serviços em 2006 e sendo atualmente a plataforma de computação em nuvem mais abrangente e utilizada no mundo?",
+"options":["Microsoft Azure", "Google Cloud Platform", "Amazon Web Services (AWS)", "IBM Cloud", "Oracle Cloud"],
+"answer":2,
+"explanation":"Explicação: Já em 2006 a AWS foi pioneira em computação em nuvem, sendo hoje a plataforma de computação em nuvem mais abrangente e a mais utilizada no mundo [100]."},
+
+{
+"question":"80) Em relação à evolução histórica da computação em nuvem, qual o marco tecnológico mais antigo que já apresentava o modelo de uma rede de computadores interconectados para acesso a programas e dados de qualquer lugar?",
+"options":["Surgimento dos PCs nos anos 80.", "O System/360 nos anos 60.", "A proposta da Arpanet nos anos 60.", "O modelo Cliente-Servidor nos anos 90.", "A virtualização de servidores nos anos 2000."],
+"answer":2,
+"explanation":"Explicação: Na década de 1960, Joseph Carl Robnett Licklider, um dos responsáveis pelo desenvolvimento da Arpanet, apresentou o modelo de uma rede de computadores intergaláctica, onde todos estariam conectados entre si, acessando programas e dados de qualquer site e de qualquer lugar. Surgia o modelo de computação em nuvem [101]."},
+
+{
+"question":"81) Qual a sigla utilizada para designar o conceito de 'recuperação de desastres como serviço', focado na replicação de servidores, dados e aplicações para segurança da informação?",
+"options":["SaaS", "PaaS", "DRaaS", "FaaS", "CaaS"],
+"answer":2,
+"explanation":"Explicação: DRaaS (Recuperação de Desastres como Serviço) é um modelo voltado para segurança da informação, responsável pela replicação dos servidores, dados e aplicações [102]."},
+
+{
+"question":"82) Qual das seguintes é uma vantagem de ter o provedor de serviços de nuvem responsável pela atualização constante da infraestrutura (hardware e software)?",
+"options":["A empresa precisa despender mais esforços para a atualização.", "A empresa pode concentrar seus esforços apenas no seu negócio.", "Aumenta a necessidade de equipes de TI especializadas no cliente.", "Reduz a elasticidade dos serviços.", "Causa maior dependência de hardware e software local."],
+"answer":1,
+"explanation":"Explicação: Com a atualização constante realizada pelo provedor, a empresa não precisa despender esforços e recursos para manter a infraestrutura de equipamentos (hardware ou software) atualizada, podendo concentrar os esforços apenas no seu negócio [103]."},
+
+{
+"question":"83) Qual dos seguintes é um exemplo de serviço SaaS (Software as a Service)?",
+"options":["Amazon EC2", "Google App Engine", "Dropbox", "Microsoft Azure Virtual Machines", "Google Compute Engine"],
+"answer":2,
+"explanation":"Explicação: Exemplos de SaaS incluem Dropbox, Google APPS, Pipedrive e Shopify, além de Microsoft Office 365 e Google Workspaces [5, 104]."},
+
+{
+"question":"84) O que são 'Zonas de Disponibilidade' (Availability Zones - AZs) no contexto da infraestrutura física do Azure ou AWS?",
+"options":["Áreas geográficas que contêm todos os datacenters de uma região.", "Datacenters dentro da mesma região que são separados fisicamente, mas conectados por uma rede de alta velocidade, com energia, refrigeração e rede independentes.", "Regiões que são pares para fins de recuperação de desastres.", "Limites lógicos de custos e assinaturas de recursos.", "Locais onde os dados são armazenados de forma não redundante."],
+"answer":1,
+"explanation":"Explicação: Zonas de disponibilidade são datacenters dentro da mesma região que são separados fisicamente, mas conectados a uma rede de alta velocidade. Cada zona possui um ou mais datacenters, geralmente até três com energia, refrigeração e rede independentes, funcionando como um limite de isolamento [105]. Na AWS, AZs consistem em um ou mais datacenters com energia, rede e conectividade redundante [100]."},
+
+{
+"question":"85) Qual o tipo de despesa (CapEx ou OpEx) a computação em nuvem geralmente representa para as empresas, operando em um modelo baseado em consumo?",
+"options":["CapEx (despesa de capital)", "OpEx (despesa operacional)", "Ambas, igualmente", "Nenhuma das anteriores, pois é um modelo gratuito", "Apenas custos com depreciação de equipamentos"],
+"answer":1,
+"explanation":"Explicação: A computação em nuvem é considerada OpEx porque opera em um modelo baseado em consumo, já que você não paga pela infraestrutura física, segurança, eletricidade, nem manutenção de um datacenter, mas sim pelos recursos de TI que usa [71]."},
+
+{
+"question":"86) No Google Cloud, o que é uma 'subnet' (sub-rede) e qual sua função principal?",
+"options":["Um datacenter físico do Google.", "Uma rede física dedicada para comunicação entre regiões.", "Uma divisão de servidores para alta disponibilidade dentro de uma zona.", "Uma seção de uma VPC (rede virtual privada) que pode conter recursos e onde políticas e regras podem ser aplicadas regionalmente.", "Uma ferramenta para gerenciar a segurança da rede."],
+"answer":3,
+"explanation":"Explicação: No Google Cloud, dentro das redes privadas virtuais (VPCs), são configuradas as sub-redes, conhecidas como subnets, que podem estar alocadas em qualquer região onde sejam necessárias e, com isso, todas as políticas e regras podem ser feitas regionalmente [106]."},
+
+{
+"question":"87) Qual das seguintes famílias de máquinas virtuais do Google Cloud é otimizada para cargas de trabalho com memória ultraelevada, como bancos de dados de análises em memória?",
+"options":["Família E2", "Família N2", "Família Tau T2D", "Família M3", "Família C2"],
+"answer":3,
+"explanation":"Explicação: A Família M3 é otimizada para memória, ideal para cargas de trabalho com memória ultraelevada, como bancos de dados de análises em memória [107, 108]."},
+
+{
+"question":"88) Qual é a principal vantagem de uma aplicação 'stateless' (sem estado) em uma arquitetura de nuvem, especialmente para estratégias serverless?",
+"options":["Armazenar todos os dados internamente, garantindo consistência.", "Ter um tempo de início mais longo, mas maior segurança.", "Ser mais pesada e menos portátil.", "Ter todos os dados armazenados em um componente externo, facilitando a escalabilidade para zero consumo quando não há requisições.", "Exigir gerenciamento manual de servidores."],
+"answer":3,
+"explanation":"Explicação: Aplicações stateless (sem estado) têm todos os dados armazenados em um componente externo, ficando apenas responsável pela lógica e processamento. Isso permite uma estratégia serverless onde a aplicação pode 'escalar para zero' e não gerar consumo quando não há requisições [109, 110]."},
+
+{
+"question":"89) No contexto de monitoramento e operações em Google Cloud, o que são 'LOGS' e qual sua utilidade principal?",
+"options":["Métricas de desempenho de CPU e memória em tempo real.", "Ferramentas para automação de tarefas.", "Registros de eventos relevantes no sistema ou infraestrutura, utilizados para identificar erros, acessos e alterações.", "Sistemas de alerta de segurança em tempo real.", "Bancos de dados para armazenamento de dados sensíveis."],
+"answer":2,
+"explanation":"Explicação: O monitoramento mais básico possível ocorre por meio de LOGS que consistem no registro de eventos relevantes no sistema ou infraestrutura. Com o uso dos LOGS, é possível identificar erros, acessos e alterações realizadas [111]."},
+
+{
+"question":"90) No modelo de responsabilidade compartilhada, qual dos modelos de serviço em nuvem (IaaS, PaaS, SaaS) exige que o cliente se responsabilize pela segurança do sistema operacional e de toda a pilha de software necessária para executar seus aplicativos, além de seus dados?",
+"options":["SaaS", "PaaS", "IaaS", "FaaS", "CaaS"],
+"answer":2,
+"explanation":"Explicação: No modelo IaaS, os usuários se responsabilizam geralmente pela segurança do sistema operacional e de toda a pilha de software necessária para executar seus aplicativos, bem como seus dados [112]."},
+
+{
+"question":"91) Qual é a principal desvantagem do modelo de 'cloud containers' (virtualização baseada em contêiner), se comparado à virtualização em si?",
+"options":["Não permite a execução de múltiplas aplicações isoladas.", "Exige o uso de sistemas operacionais completos dentro de cada contêiner.", "Não há uso de sistemas operacionais específicos, o que pode limitar algumas funcionalidades em comparação com VMs completas que têm SO próprio.", "É mais pesado e consome mais recursos.", "Não é portátil entre diferentes ambientes."],
+"answer":2,
+"explanation":"Explicação: No caso do cloud containers, não há uso de sistemas operacionais. Os contêineres são independentes e realizam a execução da aplicação, sendo só ela a instalada, facilitando o processo, mas diferentemente das VMs, não gerenciam o sistema operacional ."},
+
+{
+"question":"92) Na comparação entre infraestrutura on-premise e em nuvem, qual a principal diferença em relação à flexibilidade de armazenamento?",
+"options":["Em nuvem, a capacidade de armazenamento é fixa e contratada inicialmente.", "On-premise permite aumentar ou diminuir o espaço consumido de forma mais rápida e barata.", "Em nuvem, é possível aumentar ou diminuir o espaço consumido de forma mais rápida e barata.", "Ambas as infraestruturas oferecem a mesma flexibilidade de armazenamento.", "A flexibilidade é irrelevante para o custo total."],
+"answer":2,
+"explanation":"Explicação: Ao se contratar os recursos do provedor de nuvem, é possível aumentar ou diminuir o espaço consumido. Assim, a flexibilidade se torna mais rápida e mais barata, diferentemente da infraestrutura on-premise que exige aquisição de hardware e equipe de TIC ."},
+
+{
+"question":"93) Qual é a principal vantagem da elasticidade no IaaS (Infraestrutura como Serviço)?",
+"options":["Reduzir o tempo de inatividade garantido pelo provedor.", "Adicionar ou remover recursos (servidores, memória, armazenamento) rapidamente para lidar com picos de demanda.", "Garantir que os dados estejam sempre disponíveis, mesmo em caso de falhas de hardware.", "Centralizar o gerenciamento de todos os recursos de TI do cliente.", "Eliminar a necessidade de monitoramento de desempenho."],
+"answer":1,
+"explanation":"Explicação: A elasticidade no IaaS permite que os usuários adicionem rapidamente recursos, como servidores, memória e armazenamento, para lidar com picos de demandas. Também permite licenciar e retirar recursos adicionais rapidamente, economizando custos operacionais ."},
+
+{
+"question":"94) Qual estratégia de migração para nuvem, também conhecida como 'drop and shop', substitui uma aplicação on-premise por um software nativo da nuvem, normalmente mudando para uma plataforma SaaS?",
+"options":["Rehost", "Replatform", "Repurchase", "Refactoring", "Retain"],
+"answer":2,
+"explanation":"Explicação: A repurchase, também conhecida como estratégia drop and shop, substitui a aplicação on premise por um software nativo da nuvem. Normalmente, essa abordagem consiste em mudar para uma plataforma de SaaS (Software as a Service) com os mesmos recursos ."},
+
+{
+"question":"95) Qual é a principal razão pela qual os grandes provedores de serviço em nuvem investem vultosos recursos em segurança em seus datacenters?",
+"options":["Para repassar o custo integralmente para o cliente.", "Para dificultar o acesso do cliente aos seus próprios dados.", "Para manter o nível de confiança no serviço em padrão elevado e evitar prejuízos à imagem.", "Para tornar a segurança uma responsabilidade exclusiva do cliente.", "Para forçar a migração de todos os dados para a nuvem pública."],
+"answer":2,
+"explanation":"Explicação: Os grandes provedores de serviço de nuvem investem muito dinheiro na proteção de seus data centers, construindo serviços cada vez mais seguros, pois a manutenção do nível de confiança no serviço em padrão elevado é crucial, e uma violação de segurança poderia abalar a confiança de seus clientes ."},
+
+{
+"question":"96) No Azure, o que é um 'Grupo de Recursos' (Resource Group)?",
+"options":["Um datacenter físico.", "Uma zona de disponibilidade.", "Um container ou caixa lógica onde todos os recursos (VMs, bancos de dados, redes virtuais) são alocados.", "Uma assinatura do Azure.", "Uma ferramenta para gerenciamento de custos."],
+"answer":2,
+"explanation":"Explicação: Um grupo de recursos é um container ou caixa, no qual todos os recursos são literalmente alocados como em uma gaveta de guarda-roupa. Qualquer recurso que for criado necessita de um grupo de recursos ."},
+
+{
+"question":"97) Qual a finalidade principal do 'Cloud Run' no Google Cloud?",
+"options":["Um serviço de banco de dados SQL gerenciado.", "Uma ferramenta para integração e construção de aplicações.", "Uma plataforma de execução de contêineres serverless para rodar aplicações na nuvem.", "Uma solução para proteger contra ataques DDoS.", "Um serviço de mensageria assíncrona."],
+"answer":2,
+"explanation":"Explicação: O Cloud Run é um PaaS do Google Cloud que entrega uma infraestrutura sem servidor para as aplicações e suporta as principais linguagens de programação, executando contêineres [55]."},
+
+{
+"question":"98) Qual característica da computação em nuvem se refere à capacidade de medir exatamente quais recursos estão sendo usados, monitorar e controlar esses serviços para apresentar dados ao cliente, contribuindo para o modelo pay-as-you-go?",
+"options":["Autoatendimento sob demanda", "Amplo acesso à rede", "Agrupamento de recursos", "Elasticidade dinâmica", "Serviço mensurável"],
+"answer":4,
+"explanation":"Explicação: O serviço mensurável (Measured Service) é a capacidade de medir exatamente quais recursos estão sendo usados, monitorar e controlar esses serviços para podermos posteriormente apresentar esses dados ao cliente ou ao usuário final, contribuindo para o modelo pay-as-you-go [7]."},
+
+{
+"question":"99) Na administração da camada de servidores, qual tipo de ferramenta é usada para monitorar o desempenho dos servidores?",
+"options":["Gerenciadores de configuração.", "Ferramentas de automação de tarefas.", "Ferramentas de monitoramento de servidor.", "Servidores de gerenciamento.", "Ferramentas de segurança física."],
+"answer":2,
+"explanation":"Explicação: As ferramentas de monitoramento de servidor são usadas para monitorar o desempenho dos servidores ."},
+
+{
+"question":"100) Qual dos seguintes provedores de nuvem é a plataforma de computação em nuvem da IBM, que oferece IaaS, PaaS, SaaS e FaaS, com um portfólio em torno de 170 serviços e características de flexibilidade e personalização?",
+"options":["Amazon Web Services", "Microsoft Azure", "Google Cloud Platform", "IBM Cloud", "Oracle Cloud"],
+"answer":3,
+"explanation":"Explicação: A IBM Cloud é a plataforma de nuvem da IBM que oferece os serviços de computação em nuvem, como Plataforma como Serviço (PaaS), Infraestrutura como Serviço (IaaS), Software como Serviço (SaaS) e Função como Serviço (FaaS), com um portfólio em torno de 170 serviços. Uma das características da IBM Cloud é a flexibilidade e a personalização ."}
+
+];
+
+// renderização das 100 questões
+const quizContainer = document.getElementById("quiz");
+quizData.forEach((q,index)=>{
+  const div = document.createElement("div");
+  div.classList.add("question");
+  div.innerHTML = `
+    <h3>${q.question}</h3>
+    <div class="options">
+      ${q.options.map((opt,i)=>`
+        <label>
+          <input type="radio" name="q${index}" value="${i}"> ${String.fromCharCode(65+i)}) ${opt}
+        </label>
+      `).join('')}
+    </div>
+    <button class="show-exp" data-q="${index}">Mostrar explicação</button>
+    <div class="explanation" id="exp${index}">${q.explanation}</div>
+  `;
+  quizContainer.appendChild(div);
+});
+
+document.getElementById("finishBtn").addEventListener("click", submitQuiz);
+
+function submitQuiz(){
+  let score=0, errors=0;
+  quizData.forEach((q,index)=>{
+    const opts = document.querySelectorAll(`input[name="q${index}"]`);
+    let selected = null;
+    opts.forEach((opt)=>{ opt.parentElement.style.backgroundColor="#f1f1f1"; if(opt.checked) selected=opt; });
+    opts[q.answer].parentElement.style.backgroundColor="#b2f7b2"; // marca certo
+    if(selected){
+      if(parseInt(selected.value)===q.answer){
+        score++;
+      } else {
+        errors++;
+        selected.parentElement.style.backgroundColor="#f7b2b2"; // errado que escolheu
+      }
+    } else {
+      errors++;
+    }
+  });
+  document.getElementById("result").innerText = `Você acertou ${score}/${quizData.length} (${((score/quizData.length)*100).toFixed(2)}%) | Erros: ${errors}`;
+  // exibir botões de explicação
+  document.querySelectorAll(".show-exp").forEach(btn=>{
+    btn.style.display="block";
+    btn.addEventListener("click", ()=>{
+      const id = btn.getAttribute("data-q");
+      const exp = document.getElementById("exp"+id);
+      exp.style.display = exp.style.display==="block"?"none":"block";
+      btn.textContent = exp.style.display==="block"?"Esconder explicação":"Mostrar explicação";
+    });
+  });
+  // opcional: desativa botão de finalizar
+  document.getElementById("finishBtn").disabled=true;
+}
+</script>
+
+</body>
+</html>

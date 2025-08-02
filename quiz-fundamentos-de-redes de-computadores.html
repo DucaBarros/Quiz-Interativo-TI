@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Fundamentos de Redes de Computadores</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+    h1 { text-align: center; }
+    .quiz-container { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    .question { margin-bottom:25px; padding-bottom:15px; border-bottom:1px solid #ddd; }
+    .question h3 { margin-bottom:10px; }
+    .options label { display:block; background:#f1f1f1; margin:5px 0; padding:10px; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .options input { margin-right:10px; }
+    .options label:hover { background:#dfe6f1; }
+    button { display:block; margin:30px auto; padding:12px 20px; background:#007bff; color:white; border:none; border-radius:5px; font-size:16px; cursor:pointer; }
+    button:hover { background:#0056b3; }
+    .explanation { display:none; padding:10px; background:#eef; margin-top:10px; border-radius:5px; }
+    .show-exp { display:none; margin-top:10px; }
+    #result { text-align:center; font-size:20px; margin-top:20px; font-weight:bold; }
+  </style>
+</head>
+<body>
+
+<h1>🌐 Quiz Fundamentos de Redes de Computadores 🌐</h1>
+</div>
+<div class="quiz-container" id="quiz"></div>
+<button id="finishBtn">Finalizar Quiz</button>
+<div id="result"></div>
+
+<script>
+const quizData = [
+  // Perguntas 1–100 com explicações
+  { question:"1. Qual a definição fundamental de redes de computadores, de acordo com os conceitos básicos? ",
+    options:["Um sistema de processamento isolado para um único usuário.", 
+              "Conjunto de computadores conectados que permitem troca de dados e compartilhamento de recursos.", 
+              "Uma coleção de dispositivos que só podem enviar informações, mas não recebê-las.", 
+              "Uma infraestrutura que se preocupa apenas com o armazenamento de dados.", 
+              "Um protocolo de comunicação para troca de mensagens sem compartilhamento de recursos."],
+    answer:1,
+    explanation:"Explicação: As redes de computadores são como um conjunto de módulos processadores interligados por um sistema de comunicação, capazes de trocar informações e compartilhar recursos."},
+      {
+        "question": "2. A internet, nos moldes atuais, interconecta bilhões de dispositivos de computação globalmente. Qual a base tecnológica que permite essa interconexão? ",
+        "options": [
+            "Principalmente a utilização de cabos coaxiais e sinais elétricos.",
+            "O uso exclusivo de redes wireless e sinais eletromagnéticos.",
+            "A operação básica utilizando os protocolos TCP e IP.",
+            "Um conjunto de servidores isolados que trocam informações.",
+            "Uma única rede de computadores com acesso centralizado."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: A internet é definida como um conjunto de redes de computadores que opera, basicamente, utilizando os protocolos TCP e IP [1]."
+    },
+    {
+        "question": "3. Como a internet pode ser considerada em termos de suas três grandes partes constituintes? ",
+        "options": [
+            "Clientes, roteadores e servidores.",
+            "Sistemas finais, núcleo da rede e redes de acesso.",
+            "Camada de aplicação, camada de transporte e camada de rede.",
+            "Meios guiados, meios não guiados e comutadores.",
+            "Provedores de serviços, pontos de presença e pontos de troca."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: A internet é considerada formada por três grandes partes: Sistemas finais, Núcleo da rede e Redes de acesso [3]."
+    },
+    {
+        "question": "4. Os dispositivos que utilizamos e que estão conectados à internet são chamados de sistemas finais, ou hosts. Onde esses dispositivos se encontram e o que executam? ",
+        "options": [
+            "No núcleo da rede, executando a infraestrutura de roteamento.",
+            "Na borda da rede, onde as aplicações de rede são executadas.",
+            "Nas redes de acesso, controlando o tráfego de entrada e saída.",
+            "Nos provedores de serviços de internet (ISPs), gerenciando a conectividade global.",
+            "Exclusivamente em datacenters, armazenando informações."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Os sistemas finais, ou hosts, se encontram no entorno, ou periferia (borda da rede), da internet e são nesses dispositivos que as aplicações de rede são executadas [4]."
+    },
+    {
+        "question": "5. A rede de acesso é uma rede física que conecta os sistemas finais ao primeiro roteador do núcleo da rede. Como os meios físicos das redes de acesso podem ser enquadrados? ",
+        "options": [
+            "Apenas em meios guiados.",
+            "Apenas em meios não guiados.",
+            "Em meios guiados (com fio) e meios não guiados (wireless).",
+            "Em redes residenciais e redes institucionais.",
+            "Em LANs e WANs."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Os meios físicos das redes de acesso podem ser enquadrados em duas categorias: Meios guiados (com fio) e Meios não guiados (wireless) [5, 6]."
+    },
+    {
+        "question": "6. Quais são exemplos de meios guiados utilizados em redes de acesso? ",
+        "options": [
+            "Sinais de rádio e telefonia celular.",
+            "Fibra ótica, par trançado e cabo coaxial.",
+            "Satélite e Wi-Fi.",
+            "Ondas eletromagnéticas e sinais luminosos.",
+            "Apenas cabos metálicos."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Meios guiados são aqueles com fio, onde os sinais são dirigidos ao longo de um meio sólido, como cabo de fibra ótica, par de fios de cobre trançado ou cabo coaxial [5]."
+    },
+    {
+        "question": "7. As redes de acesso residenciais utilizam tecnologias como DSL, cabo coaxial e fibra ótica. Qual conceito é empregado quando a fibra ótica chega diretamente até a residência? ",
+        "options": [
+            "FTTC (Fiber To The Curb).",
+            "FTTN (Fiber To The Node).",
+            "FTTH (Fiber To The Home).",
+            "FTTP (Fiber To The Premises).",
+            "FTTB (Fiber To The Building)."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Para o acesso através da fibra ótica, utiliza-se o conceito chamado FTTH (fiber to the home), que indica um caminho de fibra ótica diretamente até a residência [7]."
+    },
+    {
+        "question": "8. O núcleo da rede consiste em uma rede de dispositivos interligados. Qual a principal função do núcleo da rede? ",
+        "options": [
+            "Conectar diretamente os usuários finais aos provedores de conteúdo.",
+            "Fornecer os caminhos possíveis para a interconexão dos sistemas finais.",
+            "Armazenar todas as informações e aplicações da internet.",
+            "Controlar o acesso de todos os dispositivos à rede.",
+            "Realizar a conversão de sinais analógicos para digitais."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O núcleo da rede oferece os possíveis caminhos que permitem a interconexão dos sistemas finais [8]."
+    },
+    {
+        "question": "9. Provedores de Serviços de Internet (ISPs) organizam o núcleo da rede. Qual a hierarquia comum entre os ISPs? ",
+        "options": [
+            "ISPs de nível 1 se conectam diretamente a usuários, ISPs regionais se conectam a ISPs de nível 1.",
+            "ISPs locais se conectam a regionais, que por sua vez se conectam a ISPs de nível 1.",
+            "ISPs de trânsito fornecem acesso direto a usuários, ISPs locais interligam ISPs de nível 1.",
+            "Não existe hierarquia, todos os ISPs se interconectam de forma horizontal.",
+            "ISPs regionais se conectam apenas a ISPs locais, sem interconexão com outros níveis."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: A abrangência dos ISPs está relacionada à região ou alcance que possuem. ISPs locais se conectam a regionais, que por sua vez se conectam a ISPs de nível 1 [9]."
+    },
+    {
+        "question": "10. Para facilitar a interconexão de diversos provedores, existem os Pontos de Troca da Internet (IXP). Qual a principal característica de um IXP? ",
+        "options": [
+            "É um grupo de roteadores onde ISPs clientes se conectam para acessar outras redes, pagando pelo tráfego.",
+            "É um ponto de encontro onde vários ISPs podem se emparelhar e permitir conexão direta, muitas vezes sem taxas.",
+            "É um local onde apenas ISPs de nível 1 se interconectam para formar a espinha dorsal da internet.",
+            "É um sistema que controla o fluxo de dados entre diferentes regiões geográficas.",
+            "É um serviço de tradução de endereços IP para facilitar a comunicação entre redes distintas."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Uma empresa de terceiros pode criar um ponto de troca da internet (IXP), que quase sempre é em um prédio à parte, com seus próprios comutadores. O IXP é um ponto de encontro onde vários ISPs podem se emparelhar e permitir que haja conexão direta entre os diversos provedores que utilizam essa infraestrutura, em geral sem taxas ."
+    },
+    {
+        "question": "11. A transmissão de dados pela internet idealmente seria instantânea e sem perdas. No entanto, as redes de computadores apresentam restrições. Quais são os principais parâmetros de avaliação das redes mencionados? ",
+        "options": [
+            "Custo, segurança e complexidade.",
+            "Protocolo, interface e serviço.",
+            "Atraso, perda e vazão.",
+            "Hardware, software e meio físico.",
+            "Roteamento, comutação e endereçamento."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: As leis da física introduzem atraso e perda nas redes. Os parâmetros para avaliação das redes são atraso, perda e vazão ."
+    },
+    {
+        "question": "12. Quando um pacote viaja de um nó a outro, ele sofre diversos tipos de atraso. Qual tipo de atraso é definido como o tempo gasto para examinar o cabeçalho do pacote e determinar por qual saída deve ser encaminhado? ",
+        "options": [
+            "Atraso de fila.",
+            "Atraso de transmissão.",
+            "Atraso de propagação.",
+            "Atraso de processamento.",
+            "Atraso fim a fim."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O atraso de processamento é o tempo gasto em um dispositivo para examinar o cabeçalho do pacote e determinar por qual saída deve encaminhá-lo ."
+    },
+    {
+        "question": "13. Qual tipo de atraso está diretamente relacionado à distância entre os roteadores e nada tem a ver com o comprimento do pacote ou com a taxa de transmissão do enlace? ",
+        "options": [
+            "Atraso de processamento.",
+            "Atraso de fila.",
+            "Atraso de transmissão.",
+            "Atraso de propagação.",
+            "Atraso nodal."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O atraso de propagação é o tempo necessário para propagar o bit desde o início do enlace até o próximo nó, diretamente relacionado à distância entre os roteadores ."
+    },
+    {
+        "question": "14. A perda de pacotes ocorre em roteadores quando: ",
+        "options": [
+            "A intensidade de tráfego é próxima de zero.",
+            "Há uma falha no cabo de fibra ótica.",
+            "O buffer (fila) do roteador está cheio e não há espaço para armazenar o pacote.",
+            "O atraso de propagação é muito longo.",
+            "A vazão instantânea é muito alta."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Um pacote pode chegar ao roteador e encontrar o buffer cheio. Sem espaço disponível para armazená-lo, o roteador terá que descartá-lo, isto é, ele será perdido ."
+    },
+    {
+        "question": "15. O que acontece quando uma aplicação que não admite perda (como uma transferência de arquivos) tem um pacote perdido na rede? ",
+        "options": [
+            "A aplicação continua funcionando normalmente, sem prejuízos.",
+            "O roteador automaticamente reenvia o pacote sem a necessidade de intervenção da aplicação.",
+            "O problema deve ser corrigido, normalmente, retransmitindo o pacote faltante.",
+            "A aplicação descarta o arquivo inteiro e inicia a transferência novamente.",
+            "A perda é ignorada, pois a rede cuida da entrega de melhor esforço."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Se a aplicação não admitir perda, como uma transferência de arquivos, o pacote perdido irá impactar o funcionamento da aplicação e, portanto, esse problema deve ser corrigido, normalmente, retransmitindo o pacote faltante ."
+    },
+    {
+        "question": "16. Qual a definição de vazão fim a fim em uma transferência de arquivo grande do hospedeiro A para o hospedeiro B? ",
+        "options": [
+            "O tempo total que o hospedeiro B leva para receber todos os bits.",
+            "A taxa (em bits/s) em que o hospedeiro B está recebendo o arquivo.",
+            "O número de pacotes perdidos durante a transferência.",
+            "O atraso médio de propagação ao longo do caminho.",
+            "A capacidade máxima de transmissão do enlace mais lento."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: A vazão instantânea a qualquer momento é a taxa (em bits/s) em que o hospedeiro B está recebendo o arquivo ."
+    },
+    {
+        "question": "17. O que o programa Traceroute (Tracert no Windows) permite verificar? ",
+        "options": [
+            "A vazão instantânea de uma transferência de arquivo.",
+            "O tempo gasto entre cada roteador no caminho e o tempo no sistema final.",
+            "A quantidade de pacotes descartados em um roteador.",
+            "O tipo de protocolo de comutação de pacotes utilizado.",
+            "A taxa de transmissão de um enlace específico."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O programa Traceroute permite verificar o tempo gasto entre cada roteador no caminho e o tempo no sistema final ."
+    },
+    {
+        "question": "18. O que é um protocolo em um modelo de serviço de rede? ",
+        "options": [
+            "O ponto de ligação entre duas camadas.",
+            "O conjunto de funcionalidades que uma camada oferece.",
+            "A implementação do serviço da camada, ou seja, as regras de comunicação.",
+            "O hardware ou software que executa a camada.",
+            "A unidade de dados de protocolo (PDU) de uma camada."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O protocolo é responsável por como a camada faz, sendo a implementação do serviço da camada ."
+    },
+    {
+        "question": "19. Qual a principal razão pela qual os projetistas de rede organizaram os protocolos, hardware e software em camadas? ",
+        "options": [
+            "Para aumentar a complexidade do desenvolvimento.",
+            "Para restringir o número de usuários na rede.",
+            "Para facilitar o desenvolvimento e a evolução das redes.",
+            "Para reduzir a quantidade de dados transmitidos.",
+            "Para eliminar a necessidade de interfaces entre os componentes."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Para facilitar o desenvolvimento e evolução das redes, os projetistas de rede organizaram os protocolos, e o hardware e o software de rede que os executam, em camadas ."
+    },
+    {
+        "question": "20. No Modelo de Referência OSI, qual é o ponto de ligação entre uma camada e a camada imediatamente adjacente? ",
+        "options": [
+            "Protocolo.",
+            "Serviço.",
+            "Interface.",
+            "PDU.",
+            "Encapsulamento."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O ponto de ligação entre uma camada e outra camada é denominado interface ."
+    },
+    {
+        "question": "21. Qual foi o modelo de camadas proposto pela ISO no final dos anos 1970, que é composto por sete camadas? ",
+        "options": [
+            "Modelo TCP/IP.",
+            "Modelo Internet.",
+            "Modelo ARPANET.",
+            "Modelo RM-OSI.",
+            "Modelo P2P."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: A Organização Internacional para Padronização (ISO) propôs um modelo de camadas que ficou conhecido como modelo RM-OSI (Reference Model Open Systems Interconnection), ou simplesmente modelo OSI ."
+    },
+    {
+        "question": "22. A camada de Transporte no Modelo OSI é responsável por carregar mensagens da camada de aplicação entre os sistemas finais. O que ela garante nesse processo? ",
+        "options": [
+            "Que os dados sejam trocados de forma correta, sem perda, em ordem e sem sobrecarregar a rede e as máquinas.",
+            "Apenas a conversão de formatos e a compressão de dados.",
+            "A definição do caminho de um hospedeiro para outro.",
+            "A movimentação de bits individuais através do meio físico.",
+            "A delimitação e sincronização da troca de dados."
+        ],
+        "answer": 0,
+        "explanation": "Explicação: Na camada de Transporte, são carregadas mensagens da camada de aplicação entre os sistemas finais, garantindo que todos dados sejam trocados de forma correta, ou seja, sem perda, em ordem, sem sobrecarregar a rede e as máquinas ."
+    },
+    {
+        "question": "23. Na camada de Rede do Modelo OSI, qual é a principal responsabilidade e qual a denominação dos pacotes nessa camada? ",
+        "options": [
+            "Garantir a entrega de processo a processo; segmentos.",
+            "Movimentar bits individuais; quadros.",
+            "Determinar o caminho de um hospedeiro para outro; datagramas.",
+            "Interoperabilidade de sistemas heterogêneos; mensagens.",
+            "Delimitar e sincronizar a troca de dados; PDUs."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: A camada de Rede é responsável por determinar o caminho de um hospedeiro para outro. Os pacotes da camada de rede são conhecidos como datagramas ."
+    },
+    {
+        "question": "24. A arquitetura TCP/IP, ou arquitetura Internet, é a utilizada na prática pelas redes. Originalmente, quantas camadas ela emprega e como ela é frequentemente apresentada para fins didáticos? ",
+        "options": [
+            "Originalmente sete camadas, apresentada com sete camadas.",
+            "Originalmente quatro camadas, apresentada com cinco camadas.",
+            "Originalmente cinco camadas, apresentada com quatro camadas.",
+            "Originalmente três camadas, apresentada com seis camadas.",
+            "Originalmente seis camadas, apresentada com cinco camadas."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Originalmente, a arquitetura TCP/IP emprega quatro camadas, mas, por fins didáticos, utiliza-se um modelo formado por cinco camadas ."
+    },
+    {
+        "question": "25. Qual a principal diferença entre o Modelo OSI e a arquitetura TCP/IP, em relação à definição de protocolos? ",
+        "options": [
+            "O OSI define protocolos, enquanto o TCP/IP não.",
+            "O TCP/IP define um conjunto de protocolos associados, enquanto o OSI não.",
+            "Ambos definem protocolos, mas para diferentes tipos de redes.",
+            "O OSI não define serviços, apenas protocolos, diferente do TCP/IP.",
+            "Não há diferença significativa, ambos são modelos de referência."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: A diferença ocorre pelo fato de o OSI não definir protocolos. Já no TCP/IP, temos um conjunto de protocolos associados, conhecidos como a pilha de protocolos TCP/IP ."
+    },
+    {
+        "question": "26. Na arquitetura TCP/IP de cinco camadas, quais são as camadas que absorvem as funções das camadas de apresentação e sessão do Modelo OSI? ",
+        "options": [
+            "Camada de Rede.",
+            "Camada de Transporte.",
+            "Camada de Aplicação.",
+            "Camada de Enlace.",
+            "Camada Física."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: A diferença entre o modelo OSI e a arquitetura de cinco camadas é a ausência das camadas de apresentação e sessão, cujas funções são absorvidas pela camada de aplicação ."
+    },
+    {
+        "question": "27. Na camada de Transporte da arquitetura TCP/IP, existem dois protocolos principais. Qual protocolo provê serviços orientados à conexão com confiabilidade, controle de fluxo e controle de congestionamento? ",
+        "options": [
+            "UDP (User Datagram Protocol).",
+            "IP (Internet Protocol).",
+            "HTTP (HyperText Transfer Protocol).",
+            "TCP (Transmission Control Protocol).",
+            "ARP (Address Resolution Protocol)."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O protocolo TCP provê serviços orientados à conexão para suas aplicações, incluindo entrega garantida, controle de fluxo e controle de congestionamento ."
+    },
+    {
+        "question": "28. Qual o principal protocolo da camada de Rede (ou Internet) na arquitetura TCP/IP e qual o tipo de serviço que ele oferece? ",
+        "options": [
+            "TCP, serviço orientado à conexão com confiabilidade.",
+            "UDP, serviço não orientado à conexão e sem confiabilidade.",
+            "IP, serviço de \"melhor esforço\" (sem garantia de entrega, ordem ou ausência de erros).",
+            "HTTP, serviço de transferência de páginas web.",
+            "DNS, serviço de nomes de domínio."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O principal protocolo da camada de rede é o IP (Internet Protocol), que oferece um serviço de \"melhor esforço\", sem garantia de entrega, ordem ou ausência de erros ."
+    },
+    {
+        "question": "29. O que é o encapsulamento no contexto da arquitetura de redes? ",
+        "options": [
+            "O processo de remoção de informações de cabeçalho ao receber um pacote.",
+            "O ponto de comunicação entre camadas adjacentes.",
+            "A comunicação virtual entre camadas de mesmo nível em máquinas diferentes.",
+            "A transformação de bits em sinais elétricos ou luminosos.",
+            "O processo de uma camada adicionar suas próprias informações de cabeçalho ao dado recebido da camada superior."
+        ],
+        "answer": 4,
+        "explanation": "Explicação: Cada camada adicionará um novo cabeçalho ao dado que será enviado, e esse processo é chamado de encapsulamento ."
+    },
+    {
+        "question": "30. Qual a denominação de uma Unidade de Dados de Protocolo (PDU) na camada de Transporte da arquitetura TCP/IP? ",
+        "options": [
+            "Mensagem.",
+            "Datagrama.",
+            "Quadro.",
+            "Segmento.",
+            "Bit."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: A mensagem da camada de aplicação e as informações de cabeçalho da camada de transporte, juntas, formam o que é chamado de Unidade de Dados de Protocolo, ou PDU, que, nesse caso, é chamado de segmento da camada de transporte ."
+    },
+    {
+        "question": "31. Roteadores e comutadores de camada de enlace não implementam todas as camadas da pilha de protocolos. Até qual camada os comutadores de camada de enlace são capazes de executar o protocolo? ",
+        "options": [
+            "Camada 1 (Física).",
+            "Camada 2 (Enlace).",
+            "Camada 3 (Rede).",
+            "Camada 4 (Transporte).",
+            "Camada 5 (Aplicação)."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Os roteadores da internet são capazes de executar o protocolo IP (camada 3), mas comutadores de camada de enlace não (só até a camada 2, de enlace) ."
+    },
+    {
+        "question": "32. Quais camadas do Modelo OSI são responsáveis por dar suporte para que os usuários possam acessar os diversos serviços de redes e garantir a interoperabilidade de sistemas heterogêneos? ",
+        "options": [
+            "Física, Enlace e Rede.",
+            "Rede, Enlace e Transporte.",
+            "Aplicação, Apresentação e Sessão.",
+            "Sessão, Transporte e Rede.",
+            "Apresentação, Sessão e Transporte."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: As três camadas mais altas (aplicação, apresentação e sessão) estão relacionadas a funções que dão suporte para que os usuários possam acessar os diversos serviços de redes, garantindo a interoperabilidade de sistemas heterogêneos ."
+    },
+    {
+        "question": "33. Qual camada do Modelo OSI é responsável por garantir que, se você estivesse realizando um download de um arquivo e a conexão caísse, você retomasse a transferência a partir do último ponto de sincronização? ",
+        "options": [
+            "Camada de Aplicação.",
+            "Camada de Apresentação.",
+            "Camada de Sessão.",
+            "Camada de Transporte.",
+            "Camada de Rede."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: A camada de Sessão é responsável por permitir que, se você estivesse realizando um download de um arquivo e a conexão caísse, você retomasse a transferência a partir do último ponto de sincronização ."
+    },
+    {
+        "question": "34. Em uma arquitetura Cliente-Servidor, o servidor executa operações continuamente aguardando por requisições do(s) cliente(s). O que determina se uma entidade é cliente ou servidor? ",
+        "options": [
+            "A potência do hardware utilizado.",
+            "A quantidade de memória RAM disponível.",
+            "O tipo de sistema operacional.",
+            "A localização física do dispositivo.",
+            "A função desempenhada pelo software."
+        ],
+        "answer": 4,
+        "explanation": "Explicação: O que determina se uma entidade é cliente ou servidor é a função desempenhada pelo software, e não o tipo de equipamento ."
+    },
+    {
+        "question": "35. Em uma arquitetura Peer-to-Peer (P2P), qual a principal característica dos processos envolvidos em comparação com a arquitetura Cliente-Servidor? ",
+        "options": [
+            "Existe uma distinção clara entre cliente e servidor, com servidores centralizados.",
+            "Todos os processos envolvidos desempenham funções similares e o processamento e armazenamento são distribuídos entre os hospedeiros.",
+            "A comunicação é sempre intermediada por um servidor central para garantir a ordem.",
+            "A escalabilidade é menor devido à dependência de um servidor principal.",
+            "É uma arquitetura onde apenas clientes podem iniciar a comunicação."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Na arquitetura peer-to-peer (P2P), todos os processos envolvidos desempenham funções similares. Tanto o processamento quanto o armazenamento das informações são distribuídos entre os hospedeiros, conferindo maior escalabilidade ."
+    },
+    {
+        "question": "36. O que um protocolo de camada de aplicação define? ",
+        "options": [
+            "Apenas os tipos de mensagens trocadas.",
+            "Os tipos de mensagens trocadas, a sintaxe e semântica dos campos, e as regras de envio/resposta.",
+            "O hardware específico para a comunicação.",
+            "O endereço de rede do servidor.",
+            "A velocidade de transmissão dos dados."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Um protocolo de camada de aplicação define os tipos de mensagens trocadas, a sintaxe e a semântica dos vários tipos de mensagens, e regras para determinar quando e como um processo envia e responde mensagens ."
+    },
+    {
+        "question": "37. Qual protocolo é o padrão para transferência de páginas web na internet e é definido pelas RFCs 1945 e 2616? ",
+        "options": [
+            "SMTP.",
+            "IMAP.",
+            "POP3.",
+            "HTTP.",
+            "DNS."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O HTTP (Hypertext Transfer Protocol) é o protocolo padrão para transferência de páginas web na internet, definido pelas RFCs 1945 e 2616 ."
+    },
+    {
+        "question": "38. Para que serve o protocolo HTTP? ",
+        "options": [
+            "Para definir o caminho da origem ao destino em uma rede.",
+            "Para transferir arquivos de áudio e vídeo em tempo real.",
+            "Para transferir páginas web do servidor para o browser.",
+            "Para enviar e-mails entre usuários.",
+            "Para configurar automaticamente endereços IP."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O HTTP especifica como o cliente solicita a página, e o servidor a transfere para o cliente ."
+    },
+    {
+        "question": "39. No serviço de correio eletrônico, qual protocolo é responsável pela transferência da mensagem até seu destino e utiliza o protocolo de transporte TCP para garantia de entrega sem erros? ",
+        "options": [
+            "POP3.",
+            "IMAP.",
+            "SMTP.",
+            "HTTP.",
+            "DNS."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O protocolo responsável pela transferência da mensagem até seu destino é o SMTP (Simple Mail Transfer Protocol), que utiliza o protocolo de transporte TCP ."
+    },
+    {
+        "question": "40. Qual protocolo de correio eletrônico tem a finalidade de fazer o download das mensagens que se encontram no mailbox do usuário para o sistema local, permitindo o acesso offline? ",
+        "options": [
+            "SMTP.",
+            "IMAP.",
+            "HTTP.",
+            "MIME.",
+            "POP3."
+        ],
+        "answer": 4,
+        "explanation": "Explicação: A RFC 1939 estipula que o POP3 (Post Office Protocol version 3) tem a finalidade de fazer o download das mensagens que se encontram no mailbox do usuário para o sistema local ."
+    },
+    {
+        "question": "41. Qual protocolo de correio eletrônico permite que um usuário tenha acesso às mensagens armazenadas em sua caixa, mas consegue permitir sua leitura diretamente no servidor, dispensando a transferência para o sistema local? ",
+        "options": [
+            "SMTP.",
+            "POP3.",
+            "IMAP.",
+            "FTP.",
+            "DHCP."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O IMAP (Internet Message Access Protocol) permite a leitura das mensagens diretamente no servidor, dispensando a transferência para o sistema local ."
+    },
+    {
+        "question": "42. O Domain Name System (DNS) foi desenvolvido para resolver qual problema na comunicação entre hospedeiros na internet? ",
+        "options": [
+            "A escassez de endereços IP.",
+            "A dificuldade de trabalhar com endereços binários de rede (IPs) em vez de nomes de hospedeiros.",
+            "A sobrecarga de tráfego em redes de comutação de pacotes.",
+            "A necessidade de criptografar as mensagens trocadas.",
+            "A falta de controle de fluxo na camada de aplicação."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O DNS foi desenvolvido para resolver o problema de que é mais fácil trabalhar com nomes de hospedeiros do que com seus endereços de rede (endereços binários) ."
+    },
+    {
+        "question": "43. Em qual protocolo do nível de transporte o DNS é implementado, indicando que ele não garante a entrega dos dados no destino e, portanto, cabe ao software DNS garantir a comunicação confiável? ",
+        "options": [
+            "TCP.",
+            "IP.",
+            "HTTP.",
+            "UDP.",
+            "SMTP."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O DNS é implementado sobre o protocolo UDP (User Datagram Protocol), que não garante a entrega dos dados no destino, cabendo ao software DNS garantir a comunicação confiável ."
+    },
+    {
+        "question": "44. Qual o principal objetivo da camada de transporte em uma arquitetura de camadas? ",
+        "options": [
+            "Definir o caminho de um hospedeiro para outro.",
+            "Garantir a movimentação de bits individuais através do meio físico.",
+            "Oferecer serviços à camada imediatamente superior, como serviço confiável e eficiente.",
+            "Realizar o endereçamento físico dos dispositivos.",
+            "Gerenciar o acesso compartilhado ao meio de transmissão."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O objetivo geral de uma camada é oferecer serviços àquela imediatamente superior. No caso da camada de transporte, sua pretensão é oferecê-los à de aplicação, com confiabilidade e eficiência ."
+    },
+    {
+        "question": "45. Qual é o termo utilizado no nível de transporte (TCP/IP) para identificar em qual aplicação determinada mensagem deve ser entregue em um hospedeiro destino? ",
+        "options": [
+            "Endereço IP.",
+            "Endereço MAC.",
+            "Nome de domínio.",
+            "Endereço lógico.",
+            "Porta."
+        ],
+        "answer": 4,
+        "explanation": "Explicação: No TCP e UDP, o endereço de transporte é conhecido como porta, e sua função é identificar em qual aplicação determinada mensagem deve ser entregue ."
+    },
+    {
+        "question": "46. No contexto da camada de transporte, qual termo descreve a tarefa de entregar os dados contidos em um segmento para a porta correta no hospedeiro destino? ",
+        "options": [
+            "Multiplexação.",
+            "Encapsulamento.",
+            "Demultiplexação.",
+            "Fragmentação.",
+            "Roteamento."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: A tarefa de entregar os dados contidos em um segmento para a porta correta é denominada demultiplexação ."
+    },
+    {
+        "question": "47. Qual protocolo da camada de transporte é orientado à conexão, com controle de erros, de congestionamento e de fluxo, e é adequado para aplicações que precisam de confiabilidade? ",
+        "options": [
+            "UDP.",
+            "IP.",
+            "HTTP.",
+            "TCP.",
+            "SMTP."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O TCP é um protocolo orientado à conexão, com controle de erros, de congestionamento e de fluxo, adequado para aplicações que precisam de confiabilidade ."
+    },
+    {
+        "question": "48. Qual protocolo da camada de transporte é não orientado à conexão, sem controle de fluxo e de congestionamento, e é adequado para aplicações que toleram perda de pacotes, mas não toleram atrasos? ",
+        "options": [
+            "TCP.",
+            "IP.",
+            "DNS.",
+            "UDP.",
+            "FTP."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O UDP provê serviço não orientado à conexão e sem confiabilidade, adequado para as aplicações que toleram perda de pacotes, mas não atrasos ."
+    },
+    {
+        "question": "49. O que o campo \"soma de verificação\" (checksum) em um segmento UDP tem a função de garantir? ",
+        "options": [
+            "Que a mensagem chegue ao destino na ordem correta.",
+            "A garantia de entrega da mensagem no destino.",
+            "O controle de fluxo de dados.",
+            "O tamanho máximo do segmento.",
+            "Que a mensagem chegue ao destino livre de erros."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O campo soma de verificação (checksum) tem a função de garantir que a mensagem chegue ao destino livre de erros ."
+    },
+    {
+        "question": "50. O que acontece se o temporizador do transmissor expirar antes de uma confirmação ser recebida? ",
+        "options": [
+            "O segmento é descartado permanentemente.",
+            "O TCP informa à camada de aplicação sobre a perda.",
+            "O segmento será retransmitido.",
+            "A conexão é imediatamente encerrada.",
+            "A aplicação tenta um protocolo diferente."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Se o temporizador do transmissor expirar antes de a confirmação ser recebida, o segmento será retransmitido ."
+    },
+    {
+        "question": "51. No cabeçalho TCP, qual campo indica o número de sequência do segmento, ou seja, em que posição (byte) dos dados ele deve ser colocado? ",
+        "options": [
+            "Porta origem.",
+            "Número de sequência.",
+            "Porta destino.",
+            "Número de confirmação.",
+            "Tamanho da janela."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O campo \"Número de sequência\" indica o número de sequência do segmento, ou seja, em que posição (byte) dos dados ele deve ser colocado ."
+    },
+    {
+        "question": "52. Qual flag do cabeçalho TCP é utilizado para estabelecer conexões? ",
+        "options": [
+            "URG.",
+            "ACK.",
+            "PSH.",
+            "RST.",
+            "SYN."
+        ],
+        "answer": 4,
+        "explanation": "Explicação: O flag SYN (synchronize) é aplicado para estabelecer conexões ."
+    },
+    {
+        "question": "53. O que são \"portas conhecidas\" (well-known ports) no contexto do TCP ou UDP? ",
+        "options": [
+            "Portas aleatórias atribuídas a cada nova conexão.",
+            "Portas que são definidas pelos usuários para maior segurança.",
+            "Portas que algumas aplicações esperam seus pacotes sempre no mesmo número, para facilitar a comunicação.",
+            "Portas utilizadas exclusivamente para comunicação interna na rede.",
+            "Portas que nunca podem ser utilizadas por aplicações de usuário."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Para facilitar o trabalho do transmissor, algumas aplicações esperam seus pacotes sempre na mesma porta: a “porta conhecida” da aplicação ."
+    },
+    {
+        "question": "54. Qual a principal responsabilidade da camada de rede no Modelo OSI? ",
+        "options": [
+            "Organizar a comunicação em nível de enlace entre hospedeiros vizinhos.",
+            "Garantir a confiabilidade na transferência de dados entre aplicações.",
+            "Promover uma comunicação de âmbito global, determinando o caminho entre a origem e o destino.",
+            "Gerenciar a sessão e apresentação de dados para o usuário.",
+            "Transformar bits em sinais elétricos ou ópticos."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O objetivo da camada de rede é promover uma comunicação de âmbito global, permitindo que a informação que sai de um hospedeiro chegue a seu destino, não importando em qual local da rede esteja esse destino ."
+    },
+    {
+        "question": "55. Qual o nome da unidade de dados trocada entre entidades da camada de rede, contendo dados e informações de cabeçalho para seguir seu caminho até o hospedeiro destino? ",
+        "options": [
+            "Segmento.",
+            "Quadro.",
+            "Pacote.",
+            "Mensagem.",
+            "Bit."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: A unidade de dados trocada entre entidades da camada de rede recebe a denominação de pacote ."
+    },
+    {
+        "question": "56. Em uma rede de comutação de pacotes \"store and forward\", como um pacote é tratado ao chegar a um roteador? ",
+        "options": [
+            "É encaminhado imediatamente sem ser totalmente recebido.",
+            "É totalmente recebido, conferido, e então encaminhado para o próximo roteador.",
+            "É dividido em partes menores e enviado em paralelo.",
+            "É descartado se o enlace estiver ocupado.",
+            "É enviado de volta à origem para retransmissão."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O mecanismo \"store and forward\" (armazenar e encaminhar) tem como base armazenar totalmente o pacote antes de enviá-lo ao próximo hospedeiro ."
+    },
+    {
+        "question": "57. Qual a diferença entre \"repasse\" e \"roteamento\" na camada de rede? ",
+        "options": [
+            "Repasse é global e roteamento é local.",
+            "Repasse é o trabalho local de escolher a interface de saída, enquanto roteamento é o trabalho global de escolher os caminhos.",
+            "Repasse ocorre apenas em circuitos virtuais, roteamento em datagramas.",
+            "Repasse é feito por switches, roteamento por roteadores.",
+            "Não há diferença, os termos são sinônimos."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Repasse é o trabalho (local) de escolher por qual das interfaces deve seguir o pacote que chega. Roteamento é o trabalho (global) de escolher os caminhos por uma rede para que o repasse possa ser realizado ."
+    },
+    {
+        "question": "58. Em uma sub-rede com serviço de rede orientado à conexão, a ideia é evitar a necessidade de escolher uma nova rota para cada pacote. Como esse serviço é chamado na camada de rede? ",
+        "options": [
+            "Serviço de datagramas.",
+            "Comutação de pacotes.",
+            "Circuito virtual.",
+            "Roteamento dinâmico.",
+            "Multiplexação."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Na camada de rede, um serviço orientado à conexão costuma ser chamado de circuito virtual ."
+    },
+    {
+        "question": "59. Quais são as três fases identificadas em um circuito virtual? ",
+        "options": [
+            "Instalação, operação e desativação.",
+            "Conexão, transmissão e desconexão.",
+            "Roteamento, repasse e encapsulamento.",
+            "Estabelecimento do CV, Transferência de dados e Encerramento do CV.",
+            "Reconhecimento, exploração e ação no objetivo."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: Existem 3 fases que podem ser identificadas em um circuito virtual: Estabelecimento do CV, Transferência de dados e Encerramento do CV ."
+    },
+    {
+        "question": "60. Em uma sub-rede de datagramas, nenhuma rota é previamente definida. Qual a consequência disso para os datagramas de uma mesma mensagem se as tabelas de repasse forem alteradas durante uma transferência? ",
+        "options": [
+            "Eles sempre seguirão o mesmo caminho.",
+            "Eles podem fazer caminhos diferentes até o destino.",
+            "Eles serão descartados para evitar erros.",
+            "A ordem de chegada no destino será sempre garantida.",
+            "Somente o primeiro datagrama será entregue."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Em uma sub-rede de datagramas, se as tabelas de repasse forem alteradas durante uma transferência, os datagramas de uma mensagem podem fazer caminhos diferentes até o destino ."
+    },
+    {
+        "question": "61. No Protocolo IP versão 4 (IPv4), qual o comprimento em bits de cada endereço IP? ",
+        "options": [
+            "8 bits.",
+            "16 bits.",
+            "32 bits.",
+            "64 bits.",
+            "128 bits."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Cada endereço IP versão 4 (IPv4) tem comprimento de 32 bits ."
+    },
+    {
+        "question": "62. O que o \"prefixo de rede\" (ou prefixo CIDR) em um endereço IP na forma A.B.C.D/X indica? ",
+        "options": [
+            "O número de bits que identificam a porção da rede do endereço IP.",
+            "O número total de hospedeiros na sub-rede.",
+            "A quantidade de bytes do endereço IP.",
+            "A máscara de sub-rede padrão.",
+            "O endereço de difusão da rede."
+        ],
+        "answer": 0,
+        "explanation": "Explicação: O X bits mais significativos de um endereço na forma A.B.C.D/X constituem a parcela da rede do endereço IP e normalmente são denominados prefixo (ou prefixo de rede). Esse prefixo determina qual parte do endereço IP identifica a rede ."
+    },
+    {
+        "question": "63. Qual a principal motivação para a criação da técnica de NAT (Network Address Translation)? ",
+        "options": [
+            "Melhorar o desempenho da rede, reduzindo atrasos.",
+            "Resolver o problema da escassez de endereços IPv4.",
+            "Aumentar a segurança da rede interna, ocultando os endereços dos hospedeiros.",
+            "Simplificar o roteamento em redes de grande porte.",
+            "Permitir a comunicação entre diferentes classes de endereços IP."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O NAT (Network Address Translation) é a solução atual para o problema de escassez de endereços IP ."
+    },
+    {
+        "question": "64. Qual a função do protocolo ARP (Address Resolution Protocol)? ",
+        "options": [
+            "Atribuir dinamicamente endereços IP aos hospedeiros.",
+            "Enviar mensagens de controle e erros na rede.",
+            "Mapear endereços IP (endereços de rede) em endereços de enlace (físicos).",
+            "Traduzir endereços privados em endereços públicos.",
+            "Definir o caminho de um hospedeiro para outro."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O protocolo ARP (Address Resolution Protocol) faz essa pergunta e obtém a resposta de como mapear endereços de rede em endereços de enlace ."
+    },
+    {
+        "question": "65. Para ter acesso à Internet, um hospedeiro precisa ser configurado com alguns parâmetros mínimos. Qual protocolo foi desenvolvido para facilitar a distribuição desses parâmetros de forma automatizada? ",
+        "options": [
+            "ARP.",
+            "ICMP.",
+            "NAT.",
+            "DHCP.",
+            "HTTP."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O IETF desenvolveu o DHCP para facilitar a distribuição de endereços IP e demais parâmetros de rede de forma automatizada ."
+    },
+    {
+        "question": "66. Em qual porta do protocolo UDP o cliente DHCP difunde uma mensagem DHCPDISCOVER para iniciar a aquisição de um endereço IP? ",
+        "options": [
+            "Porta 21.",
+            "Porta 25.",
+            "Porta 53.",
+            "Porta 67.",
+            "Porta 80."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O cliente DHCP difunde uma mensagem DHCPDISCOVER utilizando a porta 67 do protocolo UDP ."
+    },
+    {
+        "question": "67. Qual protocolo é utilizado para hospedeiros enviarem mensagens de controle e erros para outros hospedeiros na rede, incluindo um mecanismo de envio e resposta (echo) usado pelo comando ping? ",
+        "options": [
+            "ARP.",
+            "DHCP.",
+            "NAT.",
+            "ICMP.",
+            "TCP."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O protocolo ICMP permite a troca de informações sobre erros e de controle, e inclui um mecanismo de envio e resposta (echo) utilizado pelo comando ping ."
+    },
+    {
+        "question": "68. Qual o objetivo principal de um algoritmo de roteamento na camada de rede? ",
+        "options": [
+            "Gerenciar o fluxo de dados entre aplicações.",
+            "Fragmentar datagramas IP em unidades menores.",
+            "Converter endereços IP em nomes de domínio.",
+            "Controlar o acesso físico ao meio de transmissão.",
+            "Decidir sobre a linha de saída a ser usada na transmissão do pacote que entra, roteando pacotes da origem para o destino da melhor forma possível."
+        ],
+        "answer": 4,
+        "explanation": "Explicação: O algoritmo de roteamento é a parte do software da camada de rede responsável pela decisão sobre a linha de saída a ser usada na transmissão do pacote que entra, roteando pacotes da origem para o destino da melhor forma possível ."
+    },
+    {
+        "question": "69. O que o Princípio da Otimização de Bellman estabelece em relação às rotas ótimas? ",
+        "options": [
+            "As rotas ótimas são sempre fixas e não mudam com o tempo.",
+            "Se o roteador B está no caminho ótimo entre A e C, o caminho ótimo de B a C também estará na mesma rota.",
+            "O caminho ótimo é sempre aquele com o menor número de saltos.",
+            "A otimização depende da largura de banda do enlace mais rápido.",
+            "Os roteadores devem conhecer todos os caminhos da rede."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O princípio da otimização de Bellman estabelece que se o roteador B estiver no caminho ótimo entre o roteador A e o roteador C, o caminho ótimo de B a C também estará na mesma rota ."
+    },
+    {
+        "question": "70. Qual algoritmo de roteamento estático cria um grafo da sub-rede e encontra o caminho mais curto entre roteadores, sendo o algoritmo de Dijkstra um exemplo para o cálculo desse caminho? ",
+        "options": [
+            "Roteamento de vetor de distâncias.",
+            "Roteamento de estado de enlace.",
+            "Roteamento pelo caminho mais curto.",
+            "Roteamento hierárquico.",
+            "Roteamento adaptativo."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O protocolo de roteamento pelo caminho mais curto é um protocolo estático cuja ideia é criar um grafo da sub-rede, com cada nó do grafo representando um roteador e cada arco indicando um enlace. O algoritmo de Dijkstra é um exemplo para o cálculo desse caminho ."
+    },
+    {
+        "question": "71. Qual algoritmo de roteamento dinâmico foi o original da ARPANET e é implementado pelo RIP (Routing Information Protocol)? Cada roteador mantém uma tabela com a melhor distância conhecida a cada destino, atualizada pela troca de informações com os vizinhos. ",
+        "options": [
+            "Roteamento de estado de enlace.",
+            "Roteamento pelo caminho mais curto.",
+            "Roteamento de vetor de distâncias.",
+            "Roteamento hierárquico.",
+            "OSPF."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O roteamento de vetor de distância é um algoritmo dinâmico que foi o original da ARPANET e é implementado pelo RIP (Routing Information Protocol) ."
+    },
+    {
+        "question": "72. O roteamento de estado de enlace substituiu o roteamento de vetor de distância na ARPANET em 1979. Quais são as principais ações que cada roteador deve realizar nesse algoritmo? ",
+        "options": [
+            "Apenas enviar um pacote HELLO em cada linha.",
+            "Descobrir vizinhos, medir custo para vizinhos, criar pacote de estado de enlace e enviar a todos os outros roteadores.",
+            "Manter uma tabela de roteamento indexada por cada roteador da sub-rede.",
+            "Aguardar informações de seus vizinhos sem tomar decisões próprias.",
+            "Calcular a melhor rota com base em informações parciais da rede."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: No roteamento de estado de enlace, cada roteador deve descobrir seus vizinhos e aprender seus endereços de rede, medir o retardo ou o custo para cada um de seus vizinhos, criar um pacote que diga tudo o que acaba de ser aprendido, e enviar esse pacote a todos os outros roteadores ."
+    },
+    {
+        "question": "73. Qual protocolo implementa o roteamento de estado de enlace na Internet e é definido pela RFC 2328? ",
+        "options": [
+            "RIP.",
+            "BGP.",
+            "ARP.",
+            "OSPF.",
+            "ICMP."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: Na Internet, o roteamento de estado de enlace é implementado pelo protocolo OSPF (Open Shortest Path First), definido pela RFC 2328 ."
+    },
+    {
+        "question": "74. Qual a principal motivação para a criação do roteamento hierárquico? ",
+        "options": [
+            "Reduzir os atrasos de processamento nos roteadores.",
+            "Aumentar a segurança da rede.",
+            "Diminuir o tamanho das tabelas de roteamento em redes muito grandes.",
+            "Garantir que os pacotes cheguem ao destino na mesma ordem em que foram enviados.",
+            "Permitir que os roteadores conheçam todos os caminhos da rede."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O roteamento hierárquico foi criado para resolver os problemas de armazenamento das tabelas de roteamento quando as redes crescem muito, diminuindo o tamanho das tabelas ."
+    },
+    {
+        "question": "75. Qual a camada do modelo de arquitetura de redes que é responsável pela geração e transmissão do sinal propriamente dito, que é levado de um transmissor ao receptor correspondente? ",
+        "options": [
+            "Camada de Aplicação.",
+            "Camada de Transporte.",
+            "Camada de Rede.",
+            "Camada de Enlace.",
+            "Camada Física."
+        ],
+        "answer": 4,
+        "explanation": "Explicação: A camada física é responsável pela geração e transmissão do sinal propriamente dito, que é levado de um transmissor ao receptor correspondente ."
+    },
+    {
+        "question": "76. Em uma transmissão de sinal, o que é a atenuação? ",
+        "options": [
+            "O aumento da potência do sinal devido à passagem pelo meio de transmissão.",
+            "A perda de potência do sinal devido à passagem pelo meio de transmissão.",
+            "A distorção do sinal causada pela banda passante do canal.",
+            "A interferência causada por sinais externos.",
+            "O tempo necessário para propagar o bit de um nó para o próximo."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: A atenuação é a perda de potência do sinal devido à passagem pelo meio de transmissão (canal) ."
+    },
+    {
+        "question": "77. O que é o ruído térmico (ou ruído branco) e onde ele ocorre? ",
+        "options": [
+            "Sinais indesejados inseridos apenas em meios de transmissão wireless.",
+            "Sinais indesejados provenientes de fontes externas que podem ser completamente eliminados.",
+            "Um tipo de ruído que afeta todos os sistemas, ocorrendo em função da agitação dos elétrons no meio físico devido à temperatura.",
+            "Um ruído que só aparece em canais com elevada largura de banda.",
+            "Um ruído benéfico que aumenta a taxa de transmissão de dados."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: O ruído térmico (ou ruído branco) afeta todos os sistemas, pois ocorre em função da agitação dos elétrons no meio físico em virtude da temperatura ."
+    },
+    {
+        "question": "78. Quais são os três tipos principais de meios de transmissão guiados? ",
+        "options": [
+            "Ondas de rádio, micro-ondas e infravermelho.",
+            "Fibra ótica, cabo de par trançado e cabo coaxial.",
+            "Telefonia celular, Wi-Fi e satélite.",
+            "Sinais elétricos, sinais luminosos e sinais eletromagnéticos.",
+            "LAN, MAN e WAN."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Os meios físicos guiados são geralmente o cabo de par trançado, o cabo coaxial ou o cabo de fibra ótica ."
+    },
+    {
+        "question": "79. Qual a principal vantagem da fibra ótica em comparação com o par trançado e o cabo coaxial? ",
+        "options": [
+            "Mais flexível e barato.",
+            "Imune a interferências eletromagnéticas e possibilita altas taxas de transmissão de dados.",
+            "Não precisa de nenhum componente eletro-óptico.",
+            "É mais fácil de instalar e conectorizar.",
+            "Apresenta maior atenuação com a distância."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: A fibra ótica não sofre interferências eletromagnéticas e possibilita altas taxas de transmissão de dados (elevada banda passante) ."
+    },
+    {
+        "question": "80. A transmissão de sinais em meios não guiados ocorre em espaço aberto. Quais são os três grandes grupos de transmissão em espaço aberto, de acordo com as frequências das ondas utilizadas? ",
+        "options": [
+            "Meios guiados, meios sem fio e meios híbridos.",
+            "Ondas de rádio (RF), micro-ondas e infravermelho.",
+            "AM, FM e TV.",
+            "Wi-Fi, 4G e 5G.",
+            "Telefonia celular, satélite e rádio doméstico."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: As transmissões em espaço aberto podem ser separadas em três grandes grupos: ondas de rádio (radiofrequência – RF), micro-ondas e infravermelho ."
+    },
+    {
+        "question": "81. Qual a principal função da camada de enlace para garantir que o serviço de transmissão de bits pelo meio físico seja confiável? ",
+        "options": [
+            "Apenas encapsular os dados da camada de rede.",
+            "Controlar a geração e transmissão do sinal.",
+            "Realizar delimitação de quadros, controle de erros, controle de fluxo e controle de acesso ao meio.",
+            "Determinar o caminho de um hospedeiro para outro.",
+            "Fornecer endereços IP aos dispositivos."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Para que o serviço de transmissão de bits pelo meio físico seja confiável, a camada de enlace realiza as funções de delimitação de quadros, controle de erros, controle de fluxo e controle de acesso ao meio ."
+    },
+    {
+        "question": "82. Qual a principal vantagem da utilização de \"quadros\" na camada de enlace em vez de transmitir uma grande quantidade de dados de uma vez? ",
+        "options": [
+            "Reduz a quantidade total de dados transmitidos.",
+            "Permite identificar qual parte dos dados foi afetada em caso de erro, facilitando a retransmissão.",
+            "Elimina completamente a necessidade de controle de erros.",
+            "Garante que os dados cheguem na ordem correta, independentemente de erros.",
+            "Aumenta a complexidade da rede, mas melhora a segurança."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Se dividíssemos essa grande quantidade de dados em conjuntos menores (quadros) e transmitíssemos quadro após quadro, havendo um erro na transmissão, seria possível identificar qual quadro foi afetado, tornando o controle de erros muito mais eficiente ."
+    },
+    {
+        "question": "83. Na técnica de enquadramento por caractere, qual caractere especial é utilizado para indicar que, imediatamente após ele, aparecerá um caractere delimitador (STX ou ETX), resolvendo o problema de ter o delimitador no campo de dados? ",
+        "options": [
+            "SYN.",
+            "CRC.",
+            "HEADER.",
+            "FLAG.",
+            "DLE."
+        ],
+        "answer": 4,
+        "explanation": "Explicação: A solução para o problema de ter o caractere ETX (fim de quadro) no campo de dados é a utilização de outro caractere especial (DLE) para indicar que, imediatamente após esse caractere, aparecerá o caractere delimitador ."
+    },
+    {
+        "question": "84. Na técnica de enquadramento por bit, qual sequência padrão de bits é geralmente utilizada como delimitador de quadros (flag)? ",
+        "options": [
+            "00000000.",
+            "11111111.",
+            "01111110.",
+            "10101010.",
+            "Qualquer sequência aleatória."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Na técnica de enquadramento por bit, o delimitador de quadros é o flag – sequência padrão de bits, geralmente 01111110 ."
+    },
+    {
+        "question": "85. Qual a desvantagem da estratégia de controle de erro \"open loop\" (malha aberta, sem canal de retorno)? ",
+        "options": [
+            "Necessidade de um canal de retorno do receptor ao transmissor.",
+            "Inserção de pouca informação redundante no quadro.",
+            "Necessidade de se inserir grande quantidade de informação redundante no quadro.",
+            "O receptor não consegue detectar erros.",
+            "A impossibilidade de usar códigos especiais (FEC)."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: A desvantagem da estratégia de open loop é a necessidade de se inserir grande quantidade de informação redundante no quadro ."
+    },
+    {
+        "question": "86. Qual o objetivo do \"controle de fluxo\" implementado nos protocolos da camada de enlace? ",
+        "options": [
+            "Evitar que um transmissor mais rápido sobrecarregue um receptor mais lento.",
+            "Garantir a ordem de chegada dos quadros.",
+            "Detectar e corrigir erros na transmissão.",
+            "Delimitar o início e o fim dos quadros.",
+            "Gerenciar o acesso compartilhado ao meio de transmissão."
+        ],
+        "answer": 0,
+        "explanation": "Explicação: O objetivo do controle de fluxo é evitar que um transmissor mais rápido acabe sobrecarregando um receptor mais lento com o envio de quadros a uma velocidade mais rápida que o receptor é capaz de suportar ."
+    },
+    {
+        "question": "87. Quais são as duas subcamadas em que a camada de enlace é dividida, de acordo com a arquitetura IEEE 802, para lidar com o problema de acesso em enlaces multiponto? ",
+        "options": [
+            "LLC e MAC.",
+            "MAC e IP.",
+            "LLC e TCP.",
+            "FTP e HTTP.",
+            "Ethernet e Wi-Fi."
+        ],
+        "answer": 0,
+        "explanation": "Explicação: A camada de enlace é subdividida em duas subcamadas: LLC (Controle de Enlace Lógico) e MAC (Controle de Acesso ao Meio) ."
+    },
+    {
+        "question": "88. Em enlaces multiponto (broadcast), se houver mais de uma transmissão ao mesmo tempo, a estação receptora não terá condições de decodificar o sinal. Como esse fenômeno é conhecido? ",
+        "options": [
+            "Atenuação.",
+            "Ruído.",
+            "Colisão.",
+            "Propagação.",
+            "Jitter."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Havendo mais de uma transmissão ao mesmo tempo no enlace multiponto, a estação receptora não terá condições de decodificar o sinal – fenômeno conhecido como colisão ."
+    },
+    {
+        "question": "89. Qual a principal função da subcamada MAC? ",
+        "options": [
+            "Realizar o controle de erros.",
+            "Controlar o acesso ao meio em enlaces multiponto.",
+            "Realizar a delimitação de quadros.",
+            "Gerenciar o fluxo de dados entre transmissor e receptor.",
+            "Converter endereços lógicos em físicos."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O controle de acesso ao meio constitui a principal função da subcamada MAC, fazendo-se necessário sempre que houver contenção de múltiplas estações pelo acesso ao meio de transmissão ."
+    },
+    {
+        "question": "90. Quais são as duas técnicas de alocação estática do canal mencionadas para compartilhamento de enlaces? ",
+        "options": [
+            "CSMA e ALOHA.",
+            "Token Ring e Token Bus.",
+            "FDMA e TDMA.",
+            "Ethernet e Wi-Fi.",
+            "Half duplex e Full duplex."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: As técnicas de alocação estática bastante comuns são FDMA (Acesso Múltiplo por Divisão em Frequência) e TDMA (Acesso Múltiplo por Divisão no Tempo) ."
+    },
+    {
+        "question": "91. Um dos primeiros protocolos a empregar a contenção como técnica de compartilhamento do enlace foi desenvolvido na Universidade do Havaí. Qual é esse protocolo? ",
+        "options": [
+            "CSMA.",
+            "S-ALOHA.",
+            "ALOHA.",
+            "CSMA/CD.",
+            "Token Ring."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Um dos primeiros protocolos a empregar a contenção como técnica de compartilhamento do enlace foi o protocolo ALOHA, no início da década de 1970, na Universidade do Havaí ."
+    },
+    {
+        "question": "92. Qual protocolo da família CSMA foi padronizado pelo IEEE (IEEE 802.3) para ser utilizado em redes locais cabeadas e emprega uma função de detecção antecipada de colisão? ",
+        "options": [
+            "ALOHA.",
+            "S-ALOHA.",
+            "CSMA.",
+            "CSMA/CD.",
+            "Token Bus."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: O CSMA/CD (acesso múltiplo com detecção de portadora e detecção de colisão) foi padronizado pelo IEEE (IEEE 802.3 – ETHERNET) para redes locais cabeadas e emprega uma função de detecção antecipada de colisão ."
+    },
+    {
+        "question": "93. Nos protocolos de acesso ordenado, como o Token Ring e o Token Bus, o que garante que uma transmissão seja livre de colisões? ",
+        "options": [
+            "A detecção de portadora antes da transmissão.",
+            "O uso de slots de tempo fixos para cada estação.",
+            "A passagem de uma permissão (token) que regula o acesso ao meio de transmissão.",
+            "A retransmissão aleatória após uma colisão.",
+            "O uso de diferentes frequências para cada estação."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Os protocolos de acesso ordenado, como Token Ring e Token Bus, utilizam passagem de permissão (token), onde a estação que captura a permissão tem o direito de realizar a transmissão, evitando colisões ."
+    },
+    {
+        "question": "94. Qual das propriedades da segurança da informação assegura a veracidade do emissor e do receptor das informações que são trocadas, garantindo a identidade? ",
+        "options": [
+            "Confidencialidade.",
+            "Integridade.",
+            "Disponibilidade.",
+            "Autenticidade.",
+            "Não repúdio."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: Autenticidade é a propriedade que assegura a veracidade do emissor e do receptor das informações que são trocadas, garantindo a identidade ."
+    },
+    {
+        "question": "95. Qual a propriedade da segurança que protege a exatidão e a completeza de ativos, indicando que o dado não foi adulterado? ",
+        "options": [
+            "Confidencialidade.",
+            "Integridade.",
+            "Disponibilidade.",
+            "Autenticidade.",
+            "Não repúdio."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: Integridade é a propriedade que protege a exatidão e a completeza de ativos, indicando que o dado não foi adulterado ."
+    },
+    {
+        "question": "96. Um ataque em que uma entidade maliciosa intercepta e repete uma transmissão de dados válida que trafega através de uma rede para produzir um efeito não autorizado (como a repetição de pedidos de um item) é classificado como: ",
+        "options": [
+            "Ataque de interrupção.",
+            "Ataque de modificação.",
+            "Ataque de fabricação.",
+            "Ataque de repetição.",
+            "Ataque de interceptação."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: Em ataques de repetição, uma entidade maliciosa intercepta e repete uma transmissão de dados válida para produzir um efeito não autorizado ."
+    },
+    {
+        "question": "97. Na fase de um ataque conhecida como \"Exploração\", o que o atacante faz? ",
+        "options": [
+            "Realiza uma pesquisa para coletar informações sobre o alvo.",
+            "Seleciona uma arma (exploit) para explorar vulnerabilidades.",
+            "Entrega a arma desenvolvida para o alvo.",
+            "Explora alguma vulnerabilidade (conhecida ou não) em busca de outros alvos na rede.",
+            "Instala um software para manter acesso à máquina ou rede em um momento posterior."
+        ],
+        "answer": 3,
+        "explanation": "Explicação: A etapa de exploração ocorre quando o atacante explora alguma vulnerabilidade (conhecida ou não) na máquina infectada em busca de outros alvos dentro da rede de destino ."
+    },
+    {
+        "question": "98. Qual mecanismo de controle físico é utilizado para garantir que, em caso de queda de energia, os equipamentos de TI permaneçam em operação, assegurando o fornecimento constante de energia dentro da tensão recomendada? ",
+        "options": [
+            "Sistemas de refrigeração.",
+            "Sala-cofre.",
+            "Sistemas de energia redundantes (no-breaks e geradores).",
+            "Limpeza da área externa.",
+            "Paredes corta-fogo."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Sistemas de energia redundantes (no-breaks e geradores) são necessários para permitir que, em caso de queda de energia, os equipamentos permaneçam em operação ."
+    },
+    {
+        "question": "99. Qual tipo de algoritmo criptográfico emprega uma única chave, de modo que a mesma chave que realiza a cifragem faz a decifragem? ",
+        "options": [
+            "Algoritmos de chave assimétrica.",
+            "Algoritmos de chave pública.",
+            "Algoritmos de chave simétrica.",
+            "Algoritmos de hash.",
+            "Algoritmos RSA."
+        ],
+        "answer": 2,
+        "explanation": "Explicação: Algoritmos de chave simétrica (ou de chave privada) empregam uma única chave, de modo que a mesma chave que realiza a cifragem faz a decifragem ."
+    },
+    {
+        "question": "100. Qual o principal objetivo das funções de resumo de mensagem (hash), como MD5 ou SHA-1? ",
+        "options": [
+            "Garantir a confidencialidade das informações.",
+            "Assegurar a autenticidade e a integridade das informações.",
+            "Cifrar uma mensagem com uma chave pública.",
+            "Decifrar um texto cifrado com uma chave privada.",
+            "Esconder o conteúdo de uma mensagem de forma reversível."
+        ],
+        "answer": 1,
+        "explanation": "Explicação: O objetivo das funções de resumo de mensagem ou de hash é a garantia da integridade das informações, e também podem ser utilizadas como auxiliares no processo de autenticação ."
+    }
+];
+
+// renderização das 100 questões
+const quizContainer = document.getElementById("quiz");
+quizData.forEach((q,index)=>{
+  const div = document.createElement("div");
+  div.classList.add("question");
+  div.innerHTML = `
+    <h3>${q.question}</h3>
+    <div class="options">
+      ${q.options.map((opt,i)=>`
+        <label>
+          <input type="radio" name="q${index}" value="${i}"> ${String.fromCharCode(65+i)}) ${opt}
+        </label>
+      `).join('')}
+    </div>
+    <button class="show-exp" data-q="${index}">Mostrar explicação</button>
+    <div class="explanation" id="exp${index}">${q.explanation}</div>
+  `;
+  quizContainer.appendChild(div);
+});
+
+document.getElementById("finishBtn").addEventListener("click", submitQuiz);
+
+function submitQuiz(){
+  let score=0, errors=0;
+  quizData.forEach((q,index)=>{
+    const opts = document.querySelectorAll(`input[name="q${index}"]`);
+    let selected = null;
+    opts.forEach((opt)=>{ opt.parentElement.style.backgroundColor="#f1f1f1"; if(opt.checked) selected=opt; });
+    opts[q.answer].parentElement.style.backgroundColor="#b2f7b2"; // marca certo
+    if(selected){
+      if(parseInt(selected.value)===q.answer){
+        score++;
+      } else {
+        errors++;
+        selected.parentElement.style.backgroundColor="#f7b2b2"; // errado que escolheu
+      }
+    } else {
+      errors++;
+    }
+  });
+  document.getElementById("result").innerText = `Você acertou ${score}/${quizData.length} (${((score/quizData.length)*100).toFixed(2)}%) | Erros: ${errors}`;
+  // exibir botões de explicação
+  document.querySelectorAll(".show-exp").forEach(btn=>{
+    btn.style.display="block";
+    btn.addEventListener("click", ()=>{
+      const id = btn.getAttribute("data-q");
+      const exp = document.getElementById("exp"+id);
+      exp.style.display = exp.style.display==="block"?"none":"block";
+      btn.textContent = exp.style.display==="block"?"Esconder explicação":"Mostrar explicação";
+    });
+  });
+  // opcional: desativa botão de finalizar
+  document.getElementById("finishBtn").disabled=true;
+}
+</script>
+
+</body>
+</html>
